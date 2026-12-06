@@ -77,18 +77,18 @@
 
     <!-- Header / Navbar -->
     <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-pink-100 transition-all shadow-sm">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-2 sm:gap-4">
             
             <!-- Brand Logo -->
-            <div class="flex items-center gap-3.5 cursor-pointer group" onclick="window.scrollTo({top:0, behavior:'smooth'})">
-                <div class="relative w-14 h-14 rounded-2xl p-1 bg-white border border-pink-200 shadow-sm shadow-pink-100 group-hover:scale-105 transition-transform flex items-center justify-center overflow-hidden">
+            <div class="flex items-center gap-2.5 sm:gap-3.5 cursor-pointer group shrink-0" onclick="window.scrollTo({top:0, behavior:'smooth'})">
+                <div class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-2xl p-1 bg-white border border-pink-200 shadow-sm shadow-pink-100 group-hover:scale-105 transition-transform flex items-center justify-center overflow-hidden">
                     <img src="https://i.postimg.cc/BZKt14Zp/pinkcroissant-LOGO.jpg" alt="Pink Croissant Logo" class="w-full h-full object-contain" onerror="this.src='https://placehold.co/120x120/feeef4/e84880?text=Pink+Croissant'">
                 </div>
                 <div>
-                    <h1 class="text-xl sm:text-2xl font-black tracking-tight text-slate-900 group-hover:text-pink-600 transition-colors">
+                    <h1 class="text-lg sm:text-2xl font-black tracking-tight text-slate-900 group-hover:text-pink-600 transition-colors">
                         Pink Croissant
                     </h1>
-                    <p class="text-xs text-pink-500 font-bold flex items-center gap-1">
+                    <p class="text-[11px] sm:text-xs text-pink-500 font-bold flex items-center gap-1">
                         <i data-lucide="instagram" class="w-3.5 h-3.5"></i>
                         <span id="headerIgDisplay">@thepinkcroissant_creations</span>
                     </p>
@@ -96,42 +96,74 @@
             </div>
 
             <!-- Search Bar (Desktop) -->
-            <div class="hidden md:flex items-center flex-1 max-w-md mx-6">
+            <div class="hidden lg:flex items-center flex-1 max-w-sm mx-4">
                 <div class="relative w-full">
                     <i data-lucide="search" class="w-4 h-4 text-pink-300 absolute left-4 top-1/2 -translate-y-1/2"></i>
                     <input type="text" id="searchInputDesktop" placeholder="Search..." 
-                           class="w-full bg-pink-50/60 border border-pink-200 text-sm rounded-full pl-11 pr-4 py-2.5 text-slate-700 placeholder-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-400 transition-all"
+                           class="w-full bg-pink-50/60 border border-pink-200 text-sm rounded-full pl-11 pr-4 py-2 text-slate-700 placeholder-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-400 transition-all"
                            oninput="window.handleSearch(this.value)">
                 </div>
             </div>
 
-            <!-- Actions: Socials & Cart Button -->
-            <div class="flex items-center gap-2 sm:gap-2.5">
+            <!-- Actions: Language, Socials, Wishlist & Cart Button -->
+            <div class="flex items-center gap-1.5 sm:gap-2">
+                <!-- Global Language Switcher -->
+                <div class="hidden sm:inline-flex items-center bg-pink-50/80 border border-pink-200 rounded-full p-0.5">
+                    <button type="button" id="headerLangEn" onclick="window.setGlobalLang('en')" 
+                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white shadow-2xs">
+                        EN
+                    </button>
+                    <button type="button" id="headerLangEl" onclick="window.setGlobalLang('el')" 
+                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-100">
+                        ΕΛ
+                    </button>
+                </div>
+
                 <a href="https://sites.google.com/view/pinkcroissantlinktree/full-page-embed" 
                    target="_blank" 
                    rel="noopener noreferrer"
-                   class="flex items-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 px-3.5 sm:px-4 py-2.5 rounded-full font-extrabold text-xs sm:text-sm shadow-xs transition-transform active:scale-95">
+                   class="flex items-center gap-1.5 bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-full font-extrabold text-xs sm:text-sm shadow-xs transition-transform active:scale-95">
                     <i data-lucide="link" class="w-4 h-4"></i>
-                    <span>Socials</span>
+                    <span class="hidden md:inline">Socials</span>
                 </a>
+
+                <!-- Wishlist Toggle Button -->
+                <button onclick="window.toggleWishlistFilter()" id="headerWishlistBtn" title="Wishlist"
+                        class="relative flex items-center gap-1.5 bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 px-3 py-2 sm:py-2.5 rounded-full font-extrabold text-xs sm:text-sm shadow-xs transition-all active:scale-95">
+                    <i data-lucide="heart" id="headerWishlistIcon" class="w-4 h-4"></i>
+                    <span id="wishlistCountBadge" class="text-xs font-black">0</span>
+                </button>
+
+                <!-- Cart Button -->
                 <button onclick="window.toggleCartDrawer(true)" 
-                        class="relative flex items-center gap-2 gradient-pink hover:brightness-105 text-white px-4 sm:px-5 py-2.5 rounded-full font-bold shadow-md shadow-pink-300/40 transition-transform active:scale-95">
+                        class="relative flex items-center gap-2 gradient-pink hover:brightness-105 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold shadow-md shadow-pink-300/40 transition-transform active:scale-95">
                     <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
                     <span class="hidden sm:inline text-sm" id="navCartLabel">Cart</span>
-                    <span id="cartCountBadge" class="bg-white text-pink-600 text-xs font-black px-2.5 py-0.5 rounded-full shadow-sm">
+                    <span id="cartCountBadge" class="bg-white text-pink-600 text-xs font-black px-2 sm:px-2.5 py-0.5 rounded-full shadow-sm">
                         0
                     </span>
                 </button>
             </div>
         </div>
 
-        <!-- Search Bar (Mobile) -->
-        <div class="p-3 border-t border-pink-100 md:hidden bg-white/90 px-4">
-            <div class="relative w-full">
+        <!-- Search Bar (Mobile & Tablet) -->
+        <div class="p-2.5 border-t border-pink-100 lg:hidden bg-white/90 px-4 flex items-center gap-2">
+            <div class="relative flex-1">
                 <i data-lucide="search" class="w-4 h-4 text-pink-300 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
                 <input type="text" id="searchInputMobile" placeholder="Search..." 
-                       class="w-full bg-pink-50/50 border border-pink-200 text-sm rounded-full pl-10 pr-4 py-2 text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300"
+                       class="w-full bg-pink-50/50 border border-pink-200 text-sm rounded-full pl-10 pr-4 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300"
                        oninput="window.handleSearch(this.value)">
+            </div>
+            <!-- Mobile Global Language Switcher -->
+            <div class="sm:hidden inline-flex items-center bg-pink-50 border border-pink-200 rounded-full p-0.5 shrink-0">
+                <button type="button" id="mobileLangEn" onclick="window.setGlobalLang('en')" 
+                        class="px-2 py-1 rounded-full text-[10px] font-extrabold transition-all gradient-pink text-white">
+                    EN
+                </button>
+                <button type="button" id="mobileLangEl" onclick="window.setGlobalLang('el')" 
+                        class="px-2 py-1 rounded-full text-[10px] font-extrabold transition-all text-pink-600">
+                    ΕΛ
+                </button>
             </div>
         </div>
 
@@ -142,17 +174,17 @@
     </header>
 
     <!-- Main Content -->
-    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8">
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         
         <!-- Hero Banner -->
-        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-100 via-[#feeef4] to-pink-50 border border-pink-200 p-8 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center">
+        <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-100 via-[#feeef4] to-pink-50 border border-pink-200 p-7 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center">
             <!-- Language Toggle Button -->
             <div class="mb-4 inline-flex items-center bg-white/80 border border-pink-200 rounded-full p-1 shadow-xs">
-                <button type="button" id="bannerLangEn" onclick="window.setBannerLang('en')" 
+                <button type="button" id="bannerLangEn" onclick="window.setGlobalLang('en')" 
                         class="px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs">
                     English
                 </button>
-                <button type="button" id="bannerLangEl" onclick="window.setBannerLang('el')" 
+                <button type="button" id="bannerLangEl" onclick="window.setGlobalLang('el')" 
                         class="px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50">
                     Ελληνικά
                 </button>
@@ -167,6 +199,30 @@
             </div>
         </div>
 
+        <!-- Custom Orders Banner -->
+        <div class="rounded-3xl bg-white border border-pink-200/90 p-5 sm:p-6 shadow-xs flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3.5 text-center sm:text-left">
+                <div class="w-12 h-12 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-2xl shrink-0">
+                    🧶
+                </div>
+                <div>
+                    <h3 id="customBannerTitle" class="font-black text-slate-900 text-base sm:text-lg">
+                        Want a Custom Creation?
+                    </h3>
+                    <p id="customBannerDesc" class="text-xs text-slate-500 font-semibold max-w-xl">
+                        Have a specific color, size, or custom idea in mind? Send me a message and let's bring your idea to life!
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="window.openCustomOrderModal()" 
+                        class="gradient-pink hover:brightness-105 text-white px-5 py-2.5 rounded-full font-black text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-pink-200 transition active:scale-95">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span id="customBannerBtnText">Request Custom Order</span>
+                </button>
+            </div>
+        </div>
+
         <!-- OWNER MODE PANEL -->
         <div id="adminTopPanel" class="hidden bg-amber-50 border-2 border-amber-300 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-4 shadow-sm">
             <div class="flex items-center gap-3">
@@ -175,7 +231,7 @@
                 </div>
                 <div>
                     <h3 class="font-black text-slate-900 text-base">Owner Mode Active</h3>
-                    <p class="text-xs text-slate-600 font-medium">Manage products, categories, top announcement, offer banner, or pin/duplicate items directly on the page.</p>
+                    <p class="text-xs text-slate-600 font-medium">Manage products, stock, discounts, stats (👁️ views / 🛍️ cart adds), top bar & offers.</p>
                 </div>
             </div>
             <div class="flex items-center flex-wrap gap-2">
@@ -222,10 +278,10 @@
                     <div class="relative">
                         <select id="sortOrderSelect" onchange="window.handleSortChange(this.value)" 
                                 class="appearance-none bg-white border border-pink-200/80 text-slate-700 text-xs font-extrabold rounded-full pl-3.5 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300 cursor-pointer">
-                            <option value="featured">Sort: Featured</option>
-                            <option value="newest">Sort: Newest</option>
-                            <option value="price_asc">Price: Low to High</option>
-                            <option value="price_desc">Price: High to Low</option>
+                            <option value="featured" id="optSortFeatured">Sort: Featured</option>
+                            <option value="newest" id="optSortNewest">Sort: Newest</option>
+                            <option value="price_asc" id="optSortPriceAsc">Price: Low to High</option>
+                            <option value="price_desc" id="optSortPriceDesc">Price: High to Low</option>
                         </select>
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-pink-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     </div>
@@ -263,8 +319,8 @@
                 <i data-lucide="instagram" class="w-5 h-5 text-pink-600"></i>
                 <span id="footerBrandName">Pink Croissant</span>
             </div>
-            <p class="text-xs text-slate-600 max-w-md mx-auto font-medium">
-                Orders are processed through Instagram Direct Messaging. Add items to cart, and send us your request on Instagram to complete your order!
+            <p id="footerDescText" class="text-xs text-slate-600 max-w-md mx-auto font-medium">
+                Orders are processed through Instagram Direct Messaging, TikTok DM, or Vinted. Add items to cart, and send us your request to complete your order!
             </p>
             <div class="pt-4 text-xs text-slate-500 border-t border-rose-200 max-w-xs mx-auto flex items-center justify-between font-bold">
                 <span>&copy; <span id="currentYear">2026</span> Pink Croissant.</span>
@@ -274,6 +330,74 @@
             </div>
         </div>
     </footer>
+
+    <!-- CUSTOM ORDER MODAL -->
+    <div id="customOrderModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-200 relative">
+            <button onclick="window.closeCustomOrderModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-4 pb-3 border-b border-pink-100">
+                <div class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center text-xl">
+                    🧶
+                </div>
+                <div>
+                    <h3 id="customModalTitle" class="text-lg font-black text-slate-900">Custom Order Request</h3>
+                    <p id="customModalSub" class="text-xs text-slate-500 font-medium">Describe your idea and send it directly via DM!</p>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div>
+                    <label id="customIdeaLabel" class="block font-black text-slate-700 mb-1">What would you like me to make? *</label>
+                    <textarea id="customIdeaInput" rows="3" placeholder="e.g. A crochet bunny keychain in pastel lilac and cream..."
+                              class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label id="customColorsLabel" class="block font-black text-slate-700 mb-1">Preferred Colors</label>
+                        <input type="text" id="customColorsInput" placeholder="e.g. Baby Pink, White"
+                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                    <div>
+                        <label id="customNameLabel" class="block font-black text-slate-700 mb-1">Your Name</label>
+                        <input type="text" id="customNameInput" placeholder="Optional"
+                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                </div>
+
+                <div class="pt-2 space-y-2">
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" onclick="window.sendCustomOrder('instagram')" 
+                                class="w-full gradient-pink hover:brightness-105 text-white py-3 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-md shadow-pink-200 transition active:scale-95">
+                            <i data-lucide="instagram" class="w-4 h-4"></i>
+                            <span>DM Instagram</span>
+                        </button>
+                        <button type="button" onclick="window.sendCustomOrder('tiktok')" 
+                                class="w-full bg-slate-900 hover:bg-slate-800 text-white py-3 px-3 rounded-xl font-black text-xs flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
+                            <i data-lucide="send" class="w-4 h-4"></i>
+                            <span>DM TikTok</span>
+                        </button>
+                    </div>
+                    <button type="button" onclick="window.copyCustomOrderMessage()" 
+                            class="w-full bg-white hover:bg-pink-50 text-slate-700 border border-pink-200 py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
+                        <i data-lucide="copy" class="w-3.5 h-3.5 text-pink-500"></i>
+                        <span id="customCopyBtnText">Copy Custom Request</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- IMAGE ZOOM LIGHTBOX MODAL -->
+    <div id="imageLightboxModal" class="fixed inset-0 bg-slate-950/90 backdrop-blur-sm z-[60] hidden flex items-center justify-center p-4" onclick="window.closeImageLightbox()">
+        <button onclick="window.closeImageLightbox()" class="absolute top-5 right-5 p-2.5 bg-white/15 hover:bg-white/25 text-white rounded-full transition">
+            <i data-lucide="x" class="w-6 h-6"></i>
+        </button>
+        <img id="lightboxImage" src="" alt="Full Size View" class="max-w-full max-h-[88vh] rounded-2xl shadow-2xl object-contain" onclick="event.stopPropagation()">
+    </div>
 
     <!-- OWNER PASSWORD REQUIRED MODAL -->
     <div id="passwordModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-sm z-50 hidden flex items-center justify-center p-4">
@@ -447,16 +571,21 @@
                            class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-3 gap-2.5">
                     <div>
                         <label class="block font-black text-slate-700 mb-1">Price (€) *</label>
                         <input type="number" step="0.50" id="adminProdPrice" required placeholder="15.00"
-                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
                     <div>
-                        <label class="block font-black text-slate-700 mb-1">Stock Quantity</label>
+                        <label class="block font-black text-slate-700 mb-1">Old Price (€)</label>
+                        <input type="number" step="0.50" id="adminProdOriginalPrice" placeholder="e.g. 20.00"
+                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    </div>
+                    <div>
+                        <label class="block font-black text-slate-700 mb-1">Stock Qty</label>
                         <input type="number" id="adminProdStock" value="5" min="0"
-                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
                 </div>
 
@@ -478,7 +607,7 @@
                         <select id="adminProdStatus" class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                             <option value="in_stock">In Stock</option>
                             <option value="made_to_order">Made to Order</option>
-                            <option value="out_of_stock">Sold Out</option>
+                            <option value="out_of_stock">Sold Out / Adopted</option>
                         </select>
                     </div>
                     <div>
@@ -486,6 +615,13 @@
                         <input type="text" id="adminProdBadge" placeholder="e.g. Bestseller, New"
                                class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
+                </div>
+
+                <div>
+                    <label class="block font-black text-slate-700 mb-1">Color Options (comma separated, optional)</label>
+                    <input type="text" id="adminProdColors" placeholder="e.g. Baby Pink, Cream, Lilac"
+                           class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    <p class="text-[10px] text-slate-400 mt-0.5">Visitors will pick their preferred color before adding to cart.</p>
                 </div>
 
                 <div class="flex items-center gap-2 bg-pink-50/50 p-3 rounded-xl border border-pink-100">
@@ -499,7 +635,7 @@
                     <label class="block font-black text-slate-700 mb-1">Image URLs (one per line) *</label>
                     <textarea id="adminProdImages" rows="3" required placeholder="https://image1.jpg&#10;https://image2.jpg"
                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
-                    <p class="text-[10px] text-slate-400 mt-0.5">The first image will be the cover photo. Visitors can browse all photos inside the item details modal.</p>
+                    <p class="text-[10px] text-slate-400 mt-0.5">The first image will be the cover photo. Visitors can browse and zoom all photos inside the item details modal.</p>
                 </div>
 
                 <div>
@@ -527,6 +663,10 @@
         <div id="productModalCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-pink-100 transform scale-95 transition-all duration-300 relative">
             
             <div class="absolute top-4 right-4 flex items-center gap-1.5 z-10">
+                <button onclick="window.toggleActiveProductWishlist()" id="modalWishlistBtn" title="Save to Wishlist" 
+                        class="p-2 text-pink-500 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-colors">
+                    <i data-lucide="heart" id="modalWishlistIcon" class="w-4 h-4"></i>
+                </button>
                 <button onclick="window.shareActiveProduct()" title="Copy Product Link" 
                         class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-colors">
                     <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
@@ -540,42 +680,55 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <!-- Left: Image Gallery & Thumbnails -->
                 <div class="space-y-3">
-                    <div class="relative w-full h-64 sm:h-72 bg-pink-50 rounded-2xl overflow-hidden border border-pink-100 flex items-center justify-center">
-                        <img id="modalMainImage" src="" alt="Product Detail" class="w-full h-full object-cover transition-all duration-300">
+                    <div onclick="window.openImageLightbox()" title="Click to zoom" class="group relative w-full h-64 sm:h-72 bg-pink-50 rounded-2xl overflow-hidden border border-pink-100 flex items-center justify-center cursor-zoom-in">
+                        <img id="modalMainImage" src="" alt="Product Detail" class="w-full h-full object-cover transition-all duration-300 group-hover:scale-105">
                         <span id="modalBadge" class="hidden absolute top-3 left-3 bg-white/95 backdrop-blur-md text-pink-600 text-xs font-black px-3 py-1 rounded-full shadow-xs border border-pink-100"></span>
+                        <span class="absolute bottom-3 right-3 bg-slate-900/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 opacity-85 group-hover:opacity-100 transition">
+                            <i data-lucide="zoom-in" class="w-3 h-3"></i>
+                            <span id="modalZoomHint">Zoom</span>
+                        </span>
                     </div>
                     <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
                 </div>
 
-                <!-- Right: Product Info, Details & Quantity -->
+                <!-- Right: Product Info, Color Swatches, Details & Quantity -->
                 <div class="flex flex-col justify-between space-y-4">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-1.5 pr-16">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5 pr-24">
                             <span id="modalCategoryBadge" class="text-[11px] font-black text-pink-600 uppercase tracking-wider bg-pink-50 px-2.5 py-0.5 rounded-md border border-pink-100"></span>
                             <span id="modalSizeBadge" class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md hidden"></span>
                             <span id="modalAvailabilityBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md border flex items-center gap-1"></span>
                         </div>
                         <h3 id="modalTitle" class="text-xl sm:text-2xl font-black text-slate-900 leading-snug"></h3>
-                        <div class="text-2xl font-black text-pink-600 mt-2" id="modalPrice"></div>
+                        <div class="flex items-baseline gap-2.5 mt-2">
+                            <span class="text-2xl font-black text-pink-600" id="modalPrice"></span>
+                            <span class="text-sm font-bold text-slate-400 line-through hidden" id="modalOriginalPrice"></span>
+                        </div>
+                    </div>
+
+                    <!-- Color / Variant Selector -->
+                    <div id="modalColorsSection" class="hidden space-y-1.5 pt-1">
+                        <span class="text-xs font-black text-slate-700 block" id="modalChooseColorLabel">Choose Color:</span>
+                        <div id="modalColorsContainer" class="flex flex-wrap gap-1.5"></div>
                     </div>
 
                     <!-- Description -->
                     <div class="border-t border-b border-pink-100 py-3.5 space-y-2">
                         <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5" id="modalDescHeader">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pink-400"></i> Description & Details
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pink-400"></i> <span id="modalDescHeaderText">Description & Details</span>
                         </h4>
                         <p id="modalDesc" class="text-xs text-slate-600 leading-relaxed font-medium"></p>
                         
                         <ul class="space-y-1 text-xs text-slate-500 font-semibold pt-1">
-                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span>100% handmade creations</span></li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span>Hypoallergenic quality materials</span></li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat1">100% handmade creations</span></li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat2">Hypoallergenic quality materials</span></li>
                         </ul>
                     </div>
 
                     <!-- Quantity Selector & Action Button -->
                     <div class="space-y-3 pt-1">
                         <div class="flex items-center justify-between" id="modalQuantityRow">
-                            <span class="text-xs font-black text-slate-700">Quantity:</span>
+                            <span class="text-xs font-black text-slate-700" id="modalQtyLabel">Quantity:</span>
                             <div class="flex items-center bg-pink-50/70 border border-pink-200 rounded-xl shadow-xs p-1">
                                 <button onclick="window.changeModalQuantity(-1)" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-pink-600 hover:bg-white rounded-lg transition-colors font-black">
                                     <i data-lucide="minus" class="w-4 h-4"></i>
@@ -588,7 +741,7 @@
                         </div>
 
                         <div class="flex items-center justify-between text-xs text-slate-500 font-bold px-1" id="modalTotalRow">
-                            <span>Total Cost:</span>
+                            <span id="modalTotalCostLabel">Total Cost:</span>
                             <span id="modalTotalPrice" class="text-sm font-black text-slate-900">€0.00</span>
                         </div>
 
@@ -621,11 +774,11 @@
             <div class="flex items-center gap-1.5 shrink-0">
                 <!-- Cart Language Toggle -->
                 <div class="inline-flex items-center bg-white border border-pink-200 rounded-full p-0.5 shadow-2xs">
-                    <button type="button" id="cartLangEn" onclick="window.setBannerLang('en')" 
+                    <button type="button" id="cartLangEn" onclick="window.setGlobalLang('en')" 
                             class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white">
                         English
                     </button>
-                    <button type="button" id="cartLangEl" onclick="window.setBannerLang('el')" 
+                    <button type="button" id="cartLangEl" onclick="window.setGlobalLang('el')" 
                             class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-50">
                         Ελληνικά
                     </button>
@@ -712,7 +865,8 @@
             doc, 
             setDoc, 
             deleteDoc, 
-            onSnapshot 
+            onSnapshot,
+            increment 
         } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
         const firebaseConfig = {
@@ -728,16 +882,186 @@
         const auth = getAuth(app);
         const db = getFirestore(app);
 
-        let currentLang = 'en';
+        const CART_STORAGE_KEY = 'pink_croissant_cart_v1';
+        const WISHLIST_STORAGE_KEY = 'pink_croissant_wishlist_v1';
+        const LANG_STORAGE_KEY = 'pink_croissant_lang_v1';
 
-        // Banner & Cart Language Toggle
-        window.setBannerLang = function(lang) {
+        let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+        let wishlist = [];
+        let wishlistOnly = false;
+        let adoptedOnly = false;
+
+        try {
+            const savedWish = localStorage.getItem(WISHLIST_STORAGE_KEY);
+            if (savedWish) wishlist = JSON.parse(savedWish);
+        } catch (e) { wishlist = []; }
+
+        function saveCartToStorage() {
+            try {
+                localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cart));
+            } catch (e) { console.error("Cart save error:", e); }
+        }
+
+        function saveWishlistToStorage() {
+            try {
+                localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(wishlist));
+            } catch (e) { console.error("Wishlist save error:", e); }
+            updateWishlistHeaderUI();
+        }
+
+        function updateWishlistHeaderUI() {
+            const badge = document.getElementById('wishlistCountBadge');
+            const btn = document.getElementById('headerWishlistBtn');
+            const icon = document.getElementById('headerWishlistIcon');
+            if (badge) badge.innerText = wishlist.length;
+            if (btn) {
+                if (wishlistOnly) {
+                    btn.className = 'relative flex items-center gap-1.5 gradient-pink text-white border border-pink-400 px-3 py-2 sm:py-2.5 rounded-full font-extrabold text-xs sm:text-sm shadow-sm transition-all active:scale-95';
+                } else {
+                    btn.className = 'relative flex items-center gap-1.5 bg-white hover:bg-pink-50 text-pink-600 border border-pink-200 px-3 py-2 sm:py-2.5 rounded-full font-extrabold text-xs sm:text-sm shadow-xs transition-all active:scale-95';
+                }
+            }
+            if (icon) {
+                if (wishlist.length > 0 || wishlistOnly) {
+                    icon.classList.add('fill-current');
+                } else {
+                    icon.classList.remove('fill-current');
+                }
+            }
+        }
+
+        // Global Language Toggle (EN / EL across entire page)
+        window.setGlobalLang = function(lang) {
             currentLang = lang;
+            try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
+
+            const isEl = lang === 'el';
+
+            // Header & Mobile lang pills
+            const activePill = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white shadow-2xs';
+            const inactivePill = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-100';
+            const hEn = document.getElementById('headerLangEn');
+            const hEl = document.getElementById('headerLangEl');
+            if (hEn && hEl) {
+                hEn.className = isEl ? inactivePill : activePill;
+                hEl.className = isEl ? activePill : inactivePill;
+            }
+
+            const mEn = document.getElementById('mobileLangEn');
+            const mEl = document.getElementById('mobileLangEl');
+            if (mEn && mEl) {
+                mEn.className = isEl ? 'px-2 py-1 rounded-full text-[10px] font-extrabold transition-all text-pink-600' : 'px-2 py-1 rounded-full text-[10px] font-extrabold transition-all gradient-pink text-white';
+                mEl.className = isEl ? 'px-2 py-1 rounded-full text-[10px] font-extrabold transition-all gradient-pink text-white' : 'px-2 py-1 rounded-full text-[10px] font-extrabold transition-all text-pink-600';
+            }
+
+            // Search & Nav
+            const sDesk = document.getElementById('searchInputDesktop');
+            const sMob = document.getElementById('searchInputMobile');
+            if (sDesk) sDesk.placeholder = isEl ? 'Αναζήτηση δημιουργιών...' : 'Search...';
+            if (sMob) sMob.placeholder = isEl ? 'Αναζήτηση δημιουργιών...' : 'Search...';
+            const navCart = document.getElementById('navCartLabel');
+            if (navCart) navCart.innerText = isEl ? 'Καλάθι' : 'Cart';
+
+            // Hero Banner
             const titleEl = document.getElementById('bannerTitle');
             const bodyEl = document.getElementById('bannerBody');
             const btnEn = document.getElementById('bannerLangEn');
             const btnEl = document.getElementById('bannerLangEl');
 
+            if (isEl) {
+                if (titleEl) titleEl.innerText = 'Πώς να παραγγείλεις';
+                if (bodyEl) bodyEl.innerHTML = `
+                    <p>Όλες οι παραγγελίες γίνονται είτε μέσω Vinted είτε μέσω προσωπικού μηνύματος.</p>
+                    <p>Μπορείς να προσθέσεις ό,τι σε ενδιαφέρει να υιοθετήσεις στο καλάθι πατώντας το κουμπί Προσθήκη (Add) και στη συνέχεια, πηγαίνοντας στο καλάθι, μπορείς να πατήσεις το κουμπί Dm Instagram ή Dm TikTok για να μου στείλεις απευθείας αυτά που επέλεξες στο Instagram ή στο TikTok μου! Στη συνέχεια ανεβάζω άμεσα το προϊόν στο Vinted για να γίνει η παραγγελία.</p>
+                `;
+                if (btnEl) btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
+                if (btnEn) btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
+            } else {
+                if (titleEl) titleEl.innerText = 'How to order';
+                if (bodyEl) bodyEl.innerHTML = `
+                    <p>All orders are placed either via Vinted or via direct message.</p>
+                    <p>You can add whatever you'd like to adopt to your cart by clicking the "Add" button, and then go to your cart and click the "Dm Instagram" or "Dm TikTok" button to send me your selected items directly on my Instagram or TikTok! I will then immediately upload the item on Vinted so you can complete your order.</p>
+                `;
+                if (btnEn) btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
+                if (btnEl) btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
+            }
+
+            // Custom Orders Banner & Modal
+            const cTitle = document.getElementById('customBannerTitle');
+            const cDesc = document.getElementById('customBannerDesc');
+            const cBtn = document.getElementById('customBannerBtnText');
+            if (cTitle) cTitle.innerText = isEl ? 'Θέλεις κάτι κατά παραγγελία (Custom Order);' : 'Want a Custom Creation?';
+            if (cDesc) cDesc.innerText = isEl ? 'Έχεις στο μυαλό σου συγκεκριμένο χρώμα, μέγεθος ή δική σου ιδέα; Στείλε μου μήνυμα για να το φτιάξουμε μαζί!' : "Have a specific color, size, or custom idea in mind? Send me a message and let's bring your idea to life!";
+            if (cBtn) cBtn.innerText = isEl ? 'Ζήτα Custom Δημιουργία' : 'Request Custom Order';
+
+            const cmTitle = document.getElementById('customModalTitle');
+            const cmSub = document.getElementById('customModalSub');
+            const cmIdeaLbl = document.getElementById('customIdeaLabel');
+            const cmIdeaInp = document.getElementById('customIdeaInput');
+            const cmColLbl = document.getElementById('customColorsLabel');
+            const cmColInp = document.getElementById('customColorsInput');
+            const cmNameLbl = document.getElementById('customNameLabel');
+            const cmNameInp = document.getElementById('customNameInput');
+            const cmCopy = document.getElementById('customCopyBtnText');
+            if (cmTitle) cmTitle.innerText = isEl ? 'Αίτημα Custom Παραγγελίας' : 'Custom Order Request';
+            if (cmSub) cmSub.innerText = isEl ? 'Περίγραψε την ιδέα σου και στείλε τη απευθείας με DM!' : 'Describe your idea and send it directly via DM!';
+            if (cmIdeaLbl) cmIdeaLbl.innerText = isEl ? 'Τι θα ήθελες να φτιάξω για εσένα; *' : 'What would you like me to make? *';
+            if (cmIdeaInp) cmIdeaInp.placeholder = isEl ? 'π.χ. Ένα πλεκτό μπρελόκ λαγουδάκι σε παστέλ λιλά και εκρού...' : 'e.g. A crochet bunny keychain in pastel lilac and cream...';
+            if (cmColLbl) cmColLbl.innerText = isEl ? 'Επιθυμητά Χρώματα' : 'Preferred Colors';
+            if (cmColInp) cmColInp.placeholder = isEl ? 'π.χ. Ροζ, Λευκό' : 'e.g. Baby Pink, White';
+            if (cmNameLbl) cmNameLbl.innerText = isEl ? 'Το Όνομά σου' : 'Your Name';
+            if (cmNameInp) cmNameInp.placeholder = isEl ? 'Προαιρετικό' : 'Optional';
+            if (cmCopy) cmCopy.innerText = isEl ? 'Αντιγραφή Custom Αιτήματος' : 'Copy Custom Request';
+
+            // Filters & Sort labels
+            const inStockLbl = document.getElementById('inStockOnlyLabel');
+            if (inStockLbl) inStockLbl.innerText = isEl ? 'Μόνο Διαθέσιμα' : 'In Stock Only';
+            const optFeat = document.getElementById('optSortFeatured');
+            const optNew = document.getElementById('optSortNewest');
+            const optAsc = document.getElementById('optSortPriceAsc');
+            const optDesc = document.getElementById('optSortPriceDesc');
+            if (optFeat) optFeat.innerText = isEl ? 'Ταξινόμηση: Προτεινόμενα' : 'Sort: Featured';
+            if (optNew) optNew.innerText = isEl ? 'Ταξινόμηση: Νεότερα' : 'Sort: Newest';
+            if (optAsc) optAsc.innerText = isEl ? 'Τιμή: Χαμηλή προς Υψηλή' : 'Price: Low to High';
+            if (optDesc) optDesc.innerText = isEl ? 'Τιμή: Υψηλή προς Χαμηλή' : 'Price: High to Low';
+
+            const fLabel = document.getElementById('foundLabel');
+            const pCountLbl = document.getElementById('prodCountLabel');
+            const rBtn = document.getElementById('resetFiltersBtn');
+            if (fLabel) fLabel.innerText = isEl ? 'Βρέθηκαν:' : 'Found:';
+            if (pCountLbl) pCountLbl.innerText = isEl ? 'προϊόντα' : 'products';
+            if (rBtn) rBtn.innerText = isEl ? 'Καθαρισμός φίλτρων' : 'Clear filters';
+
+            // Empty State & Footer
+            const noResT = document.getElementById('noResultsTitle');
+            const noResS = document.getElementById('noResultsSub');
+            const noResB = document.getElementById('noResultsBtn');
+            if (noResT) noResT.innerText = isEl ? 'Δεν βρέθηκαν προϊόντα' : 'No products found in this category';
+            if (noResS) noResS.innerText = isEl ? 'Δοκίμασε διαφορετικό φίλτρο ή καθάρισε την αναζήτησή σου.' : 'Try a different category filter or clear your search query.';
+            if (noResB) noResB.innerText = isEl ? 'Προβολή Όλων' : 'View All';
+
+            const fDesc = document.getElementById('footerDescText');
+            if (fDesc) fDesc.innerText = isEl ? 'Οι παραγγελίες ολοκληρώνονται μέσω Instagram DM, TikTok DM ή Vinted. Πρόσθεσε δημιουργίες στο καλάθι και στείλε μας το αίτημά σου!' : 'Orders are processed through Instagram Direct Messaging, TikTok DM, or Vinted. Add items to cart, and send us your request to complete your order!';
+
+            // Product Modal Labels
+            const mShare = document.getElementById('modalShareBtnText');
+            const mZoom = document.getElementById('modalZoomHint');
+            const mColLbl = document.getElementById('modalChooseColorLabel');
+            const mDescH = document.getElementById('modalDescHeaderText');
+            const mF1 = document.getElementById('modalFeat1');
+            const mF2 = document.getElementById('modalFeat2');
+            const mQtyL = document.getElementById('modalQtyLabel');
+            const mTotL = document.getElementById('modalTotalCostLabel');
+            if (mShare) mShare.innerText = isEl ? 'Κοινοποίηση' : 'Share';
+            if (mZoom) mZoom.innerText = isEl ? 'Μεγέθυνση' : 'Zoom';
+            if (mColLbl) mColLbl.innerText = isEl ? 'Επίλεξε Χρώμα:' : 'Choose Color:';
+            if (mDescH) mDescH.innerText = isEl ? 'Περιγραφή & Λεπτομέρειες' : 'Description & Details';
+            if (mF1) mF1.innerText = isEl ? '100% χειροποίητες δημιουργίες' : '100% handmade creations';
+            if (mF2) mF2.innerText = isEl ? 'Υποαλλεργικά ποιοτικά υλικά' : 'Hypoallergenic quality materials';
+            if (mQtyL) mQtyL.innerText = isEl ? 'Ποσότητα:' : 'Quantity:';
+            if (mTotL) mTotL.innerText = isEl ? 'Συνολικό Κόστος:' : 'Total Cost:';
+
+            // Cart Drawer Labels
             const cartBtnEn = document.getElementById('cartLangEn');
             const cartBtnEl = document.getElementById('cartLangEl');
             const cartTitle = document.getElementById('cartDrawerTitle');
@@ -752,15 +1076,7 @@
             const totLabel = document.getElementById('cartTotalLabel');
             const copyBtnText = document.getElementById('cartCopyBtnText');
 
-            if (lang === 'el') {
-                if (titleEl) titleEl.innerText = 'Πώς να παραγγείλεις';
-                if (bodyEl) bodyEl.innerHTML = `
-                    <p>Όλες οι παραγγελίες γίνονται είτε μέσω Vinted είτε μέσω προσωπικού μηνύματος.</p>
-                    <p>Μπορείς να προσθέσεις ό,τι σε ενδιαφέρει να υιοθετήσεις στο καλάθι πατώντας το κουμπί Add και στη συνέχεια, πηγαίνοντας στο καλάθι, μπορείς να πατήσεις το κουμπί Dm Instagram ή Dm TikTok για να μου στείλεις απευθείας αυτά που επέλεξες στο Instagram ή στο TikTok μου! Στη συνέχεια ανεβάζω άμεσα το προϊόν στο Vinted για να γίνει η παραγγελία.</p>
-                `;
-                if (btnEl) btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
-                if (btnEn) btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
-
+            if (isEl) {
                 if (cartBtnEl) cartBtnEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white';
                 if (cartBtnEn) cartBtnEn.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-50';
                 if (cartTitle) cartTitle.innerText = 'Το Καλάθι μου';
@@ -775,14 +1091,6 @@
                 if (totLabel) totLabel.innerText = 'Σύνολο Παραγγελίας';
                 if (copyBtnText) copyBtnText.innerText = 'Αντιγραφή Μηνύματος Παραγγελίας';
             } else {
-                if (titleEl) titleEl.innerText = 'How to order';
-                if (bodyEl) bodyEl.innerHTML = `
-                    <p>All orders are placed either via Vinted or via direct message.</p>
-                    <p>You can add whatever you'd like to adopt to your cart by clicking the "Add" button, and then go to your cart and click the "Dm Instagram" or "Dm TikTok" button to send me your selected items directly on my Instagram or TikTok! I will then immediately upload the item on Vinted so you can complete your order.</p>
-                `;
-                if (btnEn) btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
-                if (btnEl) btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
-
                 if (cartBtnEn) cartBtnEn.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white';
                 if (cartBtnEl) cartBtnEl.className = 'px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-50';
                 if (cartTitle) cartTitle.innerText = 'My Cart';
@@ -798,8 +1106,13 @@
                 if (copyBtnText) copyBtnText.innerText = 'Copy Order Message';
             }
 
+            renderCategoryFilters();
+            renderProducts();
             renderCart();
         };
+
+        // Backwards compatibility alias
+        window.setBannerLang = window.setGlobalLang;
 
         // Firestore Paths
         const productsCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "products");
@@ -822,8 +1135,14 @@
         let currentSortOrder = 'featured';
         let cart = [];
 
+        try {
+            const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+            if (savedCart) cart = JSON.parse(savedCart);
+        } catch (e) { cart = []; }
+
         let activeProduct = null;
         let activeProductQty = 1;
+        let activeSelectedColor = null;
         let initialItemHandled = false;
 
         let products = [];
@@ -834,13 +1153,14 @@
         // AVAILABILITY BADGES HELPER
         function getAvailabilityBadgeData(product) {
             const status = product.availabilityStatus || 'in_stock';
+            const isEl = currentLang === 'el';
 
             if (status === 'out_of_stock' || (product.stock !== undefined && product.stock <= 0)) {
                 return {
                     class: 'bg-rose-50 text-rose-700 border-rose-200',
                     dotClass: 'bg-rose-500',
                     icon: 'slash',
-                    label: 'Sold Out',
+                    label: isEl ? 'Υιοθετήθηκε' : 'Adopted',
                     isOutOfStock: true
                 };
             } else if (status === 'made_to_order') {
@@ -848,16 +1168,17 @@
                     class: 'bg-sky-50 text-sky-700 border-sky-200',
                     dotClass: 'bg-sky-500',
                     icon: 'clock',
-                    label: 'Made to Order',
+                    label: isEl ? 'Κατόπιν Παραγγελίας' : 'Made to Order',
                     isOutOfStock: false
                 };
             } else {
-                const countText = '(' + (product.stock || 1) + ' pcs)';
+                const unit = isEl ? 'τμχ' : 'pcs';
+                const countText = '(' + (product.stock || 1) + ' ' + unit + ')';
                 return {
                     class: 'bg-emerald-50 text-emerald-700 border-emerald-200',
                     dotClass: 'bg-emerald-500',
                     icon: 'check-circle',
-                    label: 'In Stock ' + countText,
+                    label: (isEl ? 'Διαθέσιμο ' : 'In Stock ') + countText,
                     isOutOfStock: false
                 };
             }
@@ -865,13 +1186,158 @@
 
         function initApp() {
             updateIgHandleDisplays();
-            renderCart();
+            updateWishlistHeaderUI();
+            window.setGlobalLang(currentLang);
             setupFirebaseAnnouncementListener();
             setupFirebaseOfferListener();
             setupFirebaseCategoriesListener();
             setupFirebaseProductsListener();
             if (window.lucide) lucide.createIcons();
         }
+
+        // ================= ANALYTICS / STATS TRACKING =================
+        async function incrementProductStat(productId, fieldName) {
+            if (isAdminLoggedIn) return; // Don't inflate stats while owner is testing
+            try {
+                const docRef = doc(productsCollectionRef, String(productId));
+                await setDoc(docRef, { [fieldName]: increment(1) }, { merge: true });
+            } catch (e) {
+                // Silent fail if unauthenticated rules restrict public writes
+            }
+        }
+
+        // ================= WISHLIST LOGIC =================
+        window.toggleWishlistItem = function(productId) {
+            const idStr = String(productId);
+            const idx = wishlist.indexOf(idStr);
+            if (idx > -1) {
+                wishlist.splice(idx, 1);
+                showToast(currentLang === 'el' ? 'Αφαιρέθηκε από τα αγαπημένα' : 'Removed from wishlist');
+            } else {
+                wishlist.push(idStr);
+                showToast(currentLang === 'el' ? 'Αποθηκεύτηκε στα αγαπημένα! ❤️' : 'Saved to wishlist! ❤️');
+            }
+            saveWishlistToStorage();
+            renderProducts();
+            if (activeProduct && String(activeProduct.id) === idStr) {
+                updateModalWishlistButton();
+            }
+        };
+
+        window.toggleActiveProductWishlist = function() {
+            if (!activeProduct) return;
+            window.toggleWishlistItem(activeProduct.id);
+        };
+
+        function updateModalWishlistButton() {
+            const btn = document.getElementById('modalWishlistBtn');
+            const icon = document.getElementById('modalWishlistIcon');
+            if (!btn || !icon || !activeProduct) return;
+            const isSaved = wishlist.includes(String(activeProduct.id));
+            if (isSaved) {
+                btn.className = 'p-2 text-white gradient-pink border border-pink-400 rounded-full transition-colors shadow-xs';
+                icon.classList.add('fill-current');
+            } else {
+                btn.className = 'p-2 text-pink-500 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-colors';
+                icon.classList.remove('fill-current');
+            }
+        }
+
+        window.toggleWishlistFilter = function() {
+            wishlistOnly = !wishlistOnly;
+            updateWishlistHeaderUI();
+            renderProducts();
+        };
+
+        // ================= CUSTOM ORDER MODAL LOGIC =================
+        window.openCustomOrderModal = function(prefillIdea = '') {
+            const modal = document.getElementById('customOrderModal');
+            const ideaInp = document.getElementById('customIdeaInput');
+            if (ideaInp && prefillIdea) {
+                ideaInp.value = prefillIdea;
+            }
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => ideaInp && ideaInp.focus(), 100);
+            }
+        };
+
+        window.closeCustomOrderModal = function() {
+            const modal = document.getElementById('customOrderModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        function buildCustomOrderText() {
+            const idea = (document.getElementById('customIdeaInput')?.value || '').trim();
+            if (!idea) {
+                showToast(currentLang === 'el' ? 'Γράψε πρώτα τι θα ήθελες να φτιάξω!' : 'Please describe your custom idea first!');
+                return null;
+            }
+            const colors = (document.getElementById('customColorsInput')?.value || '').trim() || '-';
+            const name = (document.getElementById('customNameInput')?.value || '').trim() || '-';
+
+            return [
+                '✨ *CUSTOM ORDER REQUEST | PINK CROISSANT*',
+                '------------------------------------',
+                '🧶 *IDEA:* ' + idea,
+                '🎨 *PREFERRED COLORS:* ' + colors,
+                '👤 *NAME:* ' + name,
+                '------------------------------------',
+                'Hello! I would love to request a custom handmade creation. Please let me know about availability, pricing, and crafting time. Thank you! 🌸'
+            ].join('\n');
+        }
+
+        window.copyCustomOrderMessage = function(quiet = false) {
+            const text = buildCustomOrderText();
+            if (!text) return false;
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = text;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            let success = false;
+            try { success = document.execCommand('copy'); } catch (err) {}
+            document.body.removeChild(tempInput);
+
+            if (!quiet) {
+                showToast(currentLang === 'el' ? 'Το custom αίτημα αντιγράφηκε! 📋' : 'Custom request copied! 📋');
+            }
+            return success;
+        };
+
+        window.sendCustomOrder = function(platform) {
+            const ok = window.copyCustomOrderMessage(true);
+            if (!ok) return;
+
+            if (platform === 'instagram') {
+                showToast(currentLang === 'el' ? 'Αντιγράφηκε! Άνοιγμα Instagram DM... 💌' : 'Copied! Opening Instagram DM... 💌', 2500);
+                setTimeout(() => window.open('https://ig.me/m/' + instagramHandle, '_blank'), 500);
+            } else {
+                showToast(currentLang === 'el' ? 'Αντιγράφηκε! Άνοιγμα TikTok... 💌' : 'Copied! Opening TikTok... 💌', 2500);
+                setTimeout(() => window.open(tiktokUrl, '_blank'), 500);
+            }
+            window.closeCustomOrderModal();
+        };
+
+        // ================= IMAGE LIGHTBOX ZOOM =================
+        window.openImageLightbox = function() {
+            const mainImg = document.getElementById('modalMainImage');
+            const lbModal = document.getElementById('imageLightboxModal');
+            const lbImg = document.getElementById('lightboxImage');
+            if (!mainImg || !lbModal || !lbImg) return;
+            lbImg.src = mainImg.src;
+            lbModal.classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+        };
+
+        window.closeImageLightbox = function() {
+            const lbModal = document.getElementById('imageLightboxModal');
+            if (lbModal) lbModal.classList.add('hidden');
+        };
 
         // ================= TOP ANNOUNCEMENT BAR (FIRESTORE + OWNER) =================
         function setupFirebaseAnnouncementListener() {
@@ -1024,7 +1490,6 @@
                     loadedCats.push({ ...docSnap.data(), id: docSnap.id });
                 });
 
-                // Default categories setup if empty
                 if (loadedCats.length === 0) {
                     const defaults = [
                         { id: 'knitted', name: 'Knitted Items', order: 1 },
@@ -1061,6 +1526,7 @@
 
                 products = loadedProducts;
                 renderProducts();
+                renderCart();
 
                 // Open shared item modal automatically if ?item=... is in URL
                 if (!initialItemHandled && products.length > 0) {
@@ -1092,13 +1558,31 @@
         }
 
         window.setMainCategory = function(catId) {
+            adoptedOnly = false;
             currentMainCategory = catId;
+            renderCategoryFilters();
+            renderProducts();
+        };
+
+        window.toggleAdoptedArchive = function() {
+            adoptedOnly = !adoptedOnly;
+            if (adoptedOnly) {
+                currentMainCategory = 'all';
+                inStockOnly = false;
+                const btn = document.getElementById('inStockOnlyBtn');
+                const dot = document.getElementById('inStockOnlyDot');
+                if (btn && dot) {
+                    btn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-pink-200/80 flex items-center gap-1.5';
+                    dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+                }
+            }
             renderCategoryFilters();
             renderProducts();
         };
 
         window.toggleInStockOnly = function() {
             inStockOnly = !inStockOnly;
+            if (inStockOnly) adoptedOnly = false;
             const btn = document.getElementById('inStockOnlyBtn');
             const dot = document.getElementById('inStockOnlyDot');
             if (btn && dot) {
@@ -1110,6 +1594,7 @@
                     dot.className = 'w-2 h-2 rounded-full bg-slate-300';
                 }
             }
+            renderCategoryFilters();
             renderProducts();
         };
 
@@ -1122,6 +1607,8 @@
             currentMainCategory = 'all';
             searchQuery = '';
             inStockOnly = false;
+            wishlistOnly = false;
+            adoptedOnly = false;
             currentSortOrder = 'featured';
 
             const dInput = document.getElementById('searchInputDesktop');
@@ -1139,6 +1626,7 @@
             const sortSelect = document.getElementById('sortOrderSelect');
             if (sortSelect) sortSelect.value = 'featured';
 
+            updateWishlistHeaderUI();
             renderCategoryFilters();
             renderProducts();
         };
@@ -1156,13 +1644,25 @@
             const mainBar = document.getElementById('mainCategoriesBar');
             if (!mainBar) return;
 
-            mainBar.innerHTML = mainCategories.map(cat => {
-                const isActive = currentMainCategory === cat.id;
+            const isEl = currentLang === 'el';
+
+            const catButtons = mainCategories.map(cat => {
+                const isActive = !adoptedOnly && currentMainCategory === cat.id;
                 const activeClass = isActive 
                     ? 'gradient-pink text-white shadow-md shadow-pink-200' 
                     : 'bg-white text-slate-700 hover:bg-pink-50 border border-pink-200/80';
-                return `<button onclick="window.setMainCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all ${activeClass}"><span>${cat.name}</span></button>`;
+                const label = (cat.id === 'all' && isEl) ? 'Όλα' : cat.name;
+                return `<button onclick="window.setMainCategory('${cat.id}')" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all ${activeClass}"><span>${label}</span></button>`;
             }).join('');
+
+            const adoptedLabel = isEl ? '🌸 Υιοθετήθηκαν (Αρχείο)' : '🌸 Adopted Archive';
+            const adoptedClass = adoptedOnly
+                ? 'bg-slate-800 text-white shadow-md'
+                : 'bg-white text-slate-600 hover:bg-pink-50 border border-pink-200/80';
+
+            const adoptedBtn = `<button onclick="window.toggleAdoptedArchive()" class="px-4 py-2 rounded-full text-xs sm:text-sm font-extrabold transition-all ${adoptedClass}"><span>${adoptedLabel}</span></button>`;
+
+            mainBar.innerHTML = catButtons + adoptedBtn;
         }
 
         function updateAdminCategoryDropdown() {
@@ -1261,20 +1761,69 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        // ================= QUICK STOCK & SOLD OUT CONTROLS (OWNER) =================
+        window.quickDecrementStock = async function(prodId) {
+            const prod = products.find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+
+            const currentStock = prod.stock !== undefined ? Number(prod.stock) : 1;
+            const nextStock = Math.max(0, currentStock - 1);
+            const nextStatus = nextStock === 0 ? 'out_of_stock' : (prod.availabilityStatus || 'in_stock');
+
+            try {
+                await setDoc(doc(productsCollectionRef, String(prodId)), {
+                    stock: nextStock,
+                    availabilityStatus: nextStatus,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                showToast(nextStock === 0 ? 'Marked as Adopted / Sold Out!' : `Stock reduced to ${nextStock} pcs`);
+            } catch (err) {
+                console.error("Quick stock error:", err);
+                showToast("Failed to update stock: " + err.message);
+            }
+        };
+
+        window.quickMarkSoldOut = async function(prodId) {
+            const prod = products.find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+
+            const isCurrentlyOut = prod.availabilityStatus === 'out_of_stock' || (prod.stock !== undefined && prod.stock <= 0);
+            const nextStatus = isCurrentlyOut ? 'in_stock' : 'out_of_stock';
+            const nextStock = isCurrentlyOut ? Math.max(1, Number(prod.stock) || 1) : 0;
+
+            try {
+                await setDoc(doc(productsCollectionRef, String(prodId)), {
+                    stock: nextStock,
+                    availabilityStatus: nextStatus,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                showToast(isCurrentlyOut ? 'Restored to In Stock!' : 'Marked as Adopted / Sold Out!');
+            } catch (err) {
+                console.error("Quick sold out error:", err);
+                showToast("Failed to update status: " + err.message);
+            }
+        };
+
         // ================= PRODUCT RENDERING =================
         function renderProducts() {
             const grid = document.getElementById('productsGrid');
             const noResults = document.getElementById('noResultsState');
             if (!grid) return;
 
-            let filtered = products.filter(p => {
-                if (currentMainCategory !== 'all' && p.mainCategory !== currentMainCategory) return false;
+            const isEl = currentLang === 'el';
 
-                if (inStockOnly) {
-                    const status = p.availabilityStatus || 'in_stock';
-                    const isAvailable = status === 'in_stock' && (p.stock === undefined || p.stock > 0);
-                    if (!isAvailable) return false;
+            let filtered = products.filter(p => {
+                const status = p.availabilityStatus || 'in_stock';
+                const isSoldOut = status === 'out_of_stock' || (p.stock !== undefined && p.stock <= 0);
+
+                if (adoptedOnly) {
+                    if (!isSoldOut) return false;
+                } else {
+                    if (currentMainCategory !== 'all' && p.mainCategory !== currentMainCategory) return false;
+                    if (inStockOnly && (status !== 'in_stock' || isSoldOut)) return false;
                 }
+
+                if (wishlistOnly && !wishlist.includes(String(p.id))) return false;
 
                 if (searchQuery) {
                     const matchName = (p.name || '').toLowerCase().includes(searchQuery);
@@ -1298,7 +1847,6 @@
                     const timeB = b.createdAt || b.updatedAt || '';
                     return timeB.localeCompare(timeA);
                 }
-                // Default 'featured': pinned items first, then newest
                 const featA = a.featured ? 1 : 0;
                 const featB = b.featured ? 1 : 0;
                 if (featB !== featA) return featB - featA;
@@ -1319,31 +1867,47 @@
             if (noResults) noResults.classList.add('hidden');
             grid.innerHTML = filtered.map(prod => {
                 const avail = getAvailabilityBadgeData(prod);
+                const isWishlisted = wishlist.includes(String(prod.id));
+                const hasDiscount = prod.originalPrice && Number(prod.originalPrice) > Number(prod.price);
+                const viewsCount = prod.viewsCount || 0;
+                const cartAddsCount = prod.cartAddsCount || 0;
+
+                const priceLabel = isEl ? 'Τιμή' : 'Price';
+                const detailsLabel = isEl ? 'Λεπτομέρειες' : 'Details';
+                const addLabel = isEl ? 'Προσθήκη' : 'Add';
+                const requestSimilarLabel = isEl ? 'Ζήτα Παρόμοιο' : 'Request Similar';
 
                 return `
                 <div class="group bg-white rounded-3xl border ${prod.featured ? 'border-pink-300 ring-2 ring-pink-100' : 'border-pink-100'} overflow-hidden shadow-xs hover:shadow-xl hover:border-pink-300 transition-all duration-300 flex flex-col justify-between cursor-pointer relative" onclick="window.openProductModal('${prod.id}')">
                     
                     ${isAdminLoggedIn ? `
-                        <div class="absolute top-2.5 left-2.5 z-20 flex items-center gap-1 bg-slate-900/85 backdrop-blur-md p-1.5 rounded-2xl shadow-md" onclick="event.stopPropagation()">
-                            <button onclick="window.toggleFeaturedProduct('${prod.id}')" title="${prod.featured ? 'Unpin from top' : 'Pin to top (Featured)'}" class="w-7 h-7 rounded-xl ${prod.featured ? 'bg-pink-500 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-200'} flex items-center justify-center transition active:scale-95">
-                                <i data-lucide="pin" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button onclick="window.duplicateProductAdmin('${prod.id}')" title="Duplicate Product" class="w-7 h-7 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-900 flex items-center justify-center transition active:scale-95">
-                                <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button onclick="window.openProductAdminModal('${prod.id}')" title="Edit Product" class="w-7 h-7 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 flex items-center justify-center transition active:scale-95">
-                                <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
-                            </button>
-                            <button onclick="window.deleteProductAdmin('${prod.id}')" title="Delete Product" class="w-7 h-7 rounded-xl bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center transition active:scale-95">
-                                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-                            </button>
+                        <div class="absolute top-2.5 left-2.5 z-20 flex flex-col gap-1" onclick="event.stopPropagation()">
+                            <div class="flex items-center gap-1 bg-slate-900/85 backdrop-blur-md p-1.5 rounded-2xl shadow-md">
+                                <button onclick="window.toggleFeaturedProduct('${prod.id}')" title="${prod.featured ? 'Unpin from top' : 'Pin to top'}" class="w-6 h-6 rounded-lg ${prod.featured ? 'bg-pink-500 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-200'} flex items-center justify-center transition">
+                                    <i data-lucide="pin" class="w-3 h-3"></i>
+                                </button>
+                                <button onclick="window.duplicateProductAdmin('${prod.id}')" title="Duplicate Product" class="w-6 h-6 rounded-lg bg-sky-400 hover:bg-sky-300 text-slate-900 flex items-center justify-center transition">
+                                    <i data-lucide="copy-plus" class="w-3 h-3"></i>
+                                </button>
+                                <button onclick="window.openProductAdminModal('${prod.id}')" title="Edit Product" class="w-6 h-6 rounded-lg bg-amber-400 hover:bg-amber-300 text-slate-900 flex items-center justify-center transition">
+                                    <i data-lucide="pencil" class="w-3 h-3"></i>
+                                </button>
+                                <button onclick="window.deleteProductAdmin('${prod.id}')" title="Delete Product" class="w-6 h-6 rounded-lg bg-rose-500 hover:bg-rose-600 text-white flex items-center justify-center transition">
+                                    <i data-lucide="trash-2" class="w-3 h-3"></i>
+                                </button>
+                            </div>
+                            <div class="flex items-center gap-1 bg-slate-900/85 backdrop-blur-md px-2 py-1 rounded-xl shadow-md text-white text-[10px] font-extrabold">
+                                <button onclick="window.quickDecrementStock('${prod.id}')" title="Decrease Stock by 1" class="px-1.5 py-0.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-md font-black">-1</button>
+                                <button onclick="window.quickMarkSoldOut('${prod.id}')" title="Toggle Adopted / In Stock" class="px-1.5 py-0.5 ${avail.isOutOfStock ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'} rounded-md font-black">${avail.isOutOfStock ? 'Restock' : 'Sold'}</button>
+                                <span class="ml-auto text-slate-300" title="Views / Cart Adds">👁️${viewsCount} 🛍️${cartAddsCount}</span>
+                            </div>
                         </div>
                     ` : ''}
 
                     <div>
                         <div class="relative w-full h-56 bg-pink-50/50 overflow-hidden">
                             <img src="${prod.image}" alt="${prod.name}" 
-                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 ${avail.isOutOfStock ? 'opacity-85' : ''}"
                                  loading="lazy"
                                  onerror="this.src='https://placehold.co/600x400/feeef4/e84880?text=Pink+Croissant'">
                             
@@ -1351,7 +1915,7 @@
                                 <div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
                                     ${prod.featured ? `
                                         <span class="bg-pink-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
-                                            📌 Featured
+                                            📌 ${isEl ? 'Προτεινόμενο' : 'Featured'}
                                         </span>
                                     ` : ''}
                                     ${prod.badge ? `
@@ -1361,6 +1925,13 @@
                                     ` : ''}
                                 </div>
                             ` : ''}
+
+                            <!-- Wishlist Heart Button -->
+                            <button type="button" onclick="event.stopPropagation(); window.toggleWishlistItem('${prod.id}')" 
+                                    title="${isWishlisted ? 'Remove from Wishlist' : 'Add to Wishlist'}"
+                                    class="absolute bottom-3 left-3 z-10 w-8 h-8 rounded-full bg-white/95 backdrop-blur-md border border-pink-100 shadow-xs flex items-center justify-center transition transform active:scale-90 ${isWishlisted ? 'text-rose-500' : 'text-slate-400 hover:text-pink-500'}">
+                                <i data-lucide="heart" class="w-4 h-4 ${isWishlisted ? 'fill-current' : ''}"></i>
+                            </button>
 
                             ${prod.sizeLabel ? `
                                 <div class="absolute bottom-3 right-3 bg-slate-900/80 backdrop-blur-xs text-white text-[11px] font-extrabold px-2.5 py-1 rounded-xl">
@@ -1373,9 +1944,9 @@
                                 <span>${avail.label}</span>
                             </div>
 
-                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                            <div class="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
                                 <span class="bg-white/90 text-slate-800 text-xs font-extrabold px-3 py-1.5 rounded-full shadow-md flex items-center gap-1.5 backdrop-blur-xs">
-                                    <i data-lucide="eye" class="w-3.5 h-3.5 text-pink-500"></i> Details
+                                    <i data-lucide="eye" class="w-3.5 h-3.5 text-pink-500"></i> ${detailsLabel}
                                 </span>
                             </div>
                         </div>
@@ -1384,28 +1955,38 @@
                             <h3 class="font-black text-slate-900 text-base leading-snug group-hover:text-pink-600 transition-colors mb-1.5">
                                 ${prod.name}
                             </h3>
-                            <p class="text-xs text-slate-500 font-medium leading-relaxed mb-4 line-clamp-2">
+                            <p class="text-xs text-slate-500 font-medium leading-relaxed mb-2 line-clamp-2">
                                 ${prod.desc || ''}
                             </p>
+                            ${prod.colors && prod.colors.length > 0 ? `
+                                <div class="flex flex-wrap gap-1 pt-1">
+                                    ${prod.colors.slice(0, 3).map(c => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-pink-600 border border-pink-100">${c}</span>`).join('')}
+                                    ${prod.colors.length > 3 ? `<span class="text-[10px] font-bold text-slate-400">+${prod.colors.length - 3}</span>` : ''}
+                                </div>
+                            ` : ''}
                         </div>
                     </div>
 
                     <div class="p-5 pt-0" onclick="event.stopPropagation()">
                         <div class="flex items-center justify-between pt-3 border-t border-pink-100">
                             <div>
-                                <span class="text-[10px] text-pink-400 font-bold uppercase block tracking-wider">Price</span>
-                                <span class="text-lg font-black text-slate-900">€${Number(prod.price).toFixed(2)}</span>
+                                <span class="text-[10px] text-pink-400 font-bold uppercase block tracking-wider">${priceLabel}</span>
+                                <div class="flex items-baseline gap-1.5">
+                                    <span class="text-lg font-black text-slate-900">€${Number(prod.price).toFixed(2)}</span>
+                                    ${hasDiscount ? `<span class="text-xs font-bold text-slate-400 line-through">€${Number(prod.originalPrice).toFixed(2)}</span>` : ''}
+                                </div>
                             </div>
                             
                             ${avail.isOutOfStock ? `
-                                <span class="bg-slate-100 text-slate-400 text-xs font-black px-3.5 py-2 rounded-2xl cursor-not-allowed">
-                                    Sold Out
-                                </span>
+                                <button onclick="window.openCustomOrderModal('${(isEl ? 'Παρόμοιο με: ' : 'Similar to: ') + prod.name.replace(/'/g, "\\'")}')" 
+                                        class="bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 text-[11px] font-black px-3 py-2 rounded-2xl transition">
+                                    ${requestSimilarLabel}
+                                </button>
                             ` : `
-                                <button onclick="window.addToCart('${prod.id}', 1)" 
+                                <button onclick="${prod.colors && prod.colors.length > 0 ? `window.openProductModal('${prod.id}')` : `window.addToCart('${prod.id}', 1)`}" 
                                         class="gradient-pink hover:brightness-105 text-white text-xs font-black px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
-                                    <span>Add</span>
+                                    <span>${addLabel}</span>
                                 </button>
                             `}
                         </div>
@@ -1417,7 +1998,7 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // ================= PRODUCT DETAILS MODAL & SHARE LINK =================
+        // ================= PRODUCT DETAILS MODAL, COLOR SWATCHES & SHARE LINK =================
         window.shareActiveProduct = function() {
             if (!activeProduct) return;
             const shareUrl = new URL(window.location.href);
@@ -1440,11 +2021,37 @@
             document.body.removeChild(tempInput);
 
             if (success) {
-                showToast('Product link copied! 🔗✨');
+                showToast(currentLang === 'el' ? 'Ο σύνδεσμος αντιγράφηκε! 🔗✨' : 'Product link copied! 🔗✨');
             } else {
-                showToast('Failed to copy link.');
+                showToast(currentLang === 'el' ? 'Αποτυχία αντιγραφής.' : 'Failed to copy link.');
             }
         };
+
+        window.selectModalColor = function(colorName) {
+            activeSelectedColor = colorName;
+            renderModalColorSwatches();
+        };
+
+        function renderModalColorSwatches() {
+            const section = document.getElementById('modalColorsSection');
+            const container = document.getElementById('modalColorsContainer');
+            if (!section || !container || !activeProduct) return;
+
+            const colors = activeProduct.colors || [];
+            if (colors.length === 0) {
+                section.classList.add('hidden');
+                return;
+            }
+
+            section.classList.remove('hidden');
+            container.innerHTML = colors.map(col => {
+                const isSelected = activeSelectedColor === col;
+                const cls = isSelected
+                    ? 'gradient-pink text-white border-pink-500 shadow-xs'
+                    : 'bg-pink-50/60 text-slate-700 hover:bg-pink-100 border-pink-200';
+                return `<button type="button" onclick="window.selectModalColor('${col.replace(/'/g, "\\'")}')" class="px-3 py-1 rounded-full text-xs font-extrabold border transition ${cls}">${col}</button>`;
+            }).join('');
+        }
 
         window.openProductModal = function(productId) {
             const product = products.find(p => String(p.id) === String(productId));
@@ -1452,13 +2059,19 @@
 
             activeProduct = product;
             activeProductQty = 1;
+            activeSelectedColor = (product.colors && product.colors.length > 0) ? product.colors[0] : null;
 
+            // Track view stat
+            incrementProductStat(product.id, 'viewsCount');
+
+            const isEl = currentLang === 'el';
             const modal = document.getElementById('productModal');
             const card = document.getElementById('productModalCard');
             const mainImg = document.getElementById('modalMainImage');
             const badge = document.getElementById('modalBadge');
             const title = document.getElementById('modalTitle');
             const price = document.getElementById('modalPrice');
+            const origPrice = document.getElementById('modalOriginalPrice');
             const desc = document.getElementById('modalDesc');
             const catBadge = document.getElementById('modalCategoryBadge');
             const sizeBadge = document.getElementById('modalSizeBadge');
@@ -1472,6 +2085,14 @@
             if (mainImg) mainImg.src = product.image;
             if (title) title.innerText = product.name;
             if (price) price.innerText = '€' + Number(product.price).toFixed(2);
+            if (origPrice) {
+                if (product.originalPrice && Number(product.originalPrice) > Number(product.price)) {
+                    origPrice.innerText = '€' + Number(product.originalPrice).toFixed(2);
+                    origPrice.classList.remove('hidden');
+                } else {
+                    origPrice.classList.add('hidden');
+                }
+            }
             if (desc) desc.innerText = product.desc || '';
 
             const catObj = mainCategories.find(c => c.id === product.mainCategory);
@@ -1501,14 +2122,17 @@
                 availBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full ' + avail.dotClass + '"></span> <span>' + avail.label + '</span>';
             }
 
+            renderModalColorSwatches();
+            updateModalWishlistButton();
+
             if (avail.isOutOfStock) {
                 if (qtyRow) qtyRow.classList.add('hidden');
                 if (totalRow) totalRow.classList.add('hidden');
                 if (addBtn) {
-                    addBtn.disabled = true;
-                    addBtn.className = "w-full bg-slate-100 text-slate-400 py-3 px-5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed";
+                    addBtn.disabled = false;
+                    addBtn.className = "w-full bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 py-3 px-5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer";
                 }
-                if (addBtnText) addBtnText.innerText = "Sold Out";
+                if (addBtnText) addBtnText.innerText = isEl ? "Ζήτα Παρόμοιο (Custom Order)" : "Request Similar (Custom Order)";
             } else {
                 if (qtyRow) qtyRow.classList.remove('hidden');
                 if (totalRow) totalRow.classList.remove('hidden');
@@ -1516,7 +2140,7 @@
                     addBtn.disabled = false;
                     addBtn.className = "w-full gradient-pink hover:brightness-105 text-white py-3 px-5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-200 active:scale-[0.98] transition-all cursor-pointer";
                 }
-                if (addBtnText) addBtnText.innerText = "Add to Cart";
+                if (addBtnText) addBtnText.innerText = isEl ? "Προσθήκη στο Καλάθι" : "Add to Cart";
             }
 
             const imgList = (product.images && product.images.length > 0) ? product.images : [product.image];
@@ -1532,8 +2156,12 @@
 
             if (addBtn) {
                 addBtn.onclick = () => {
-                    if (!avail.isOutOfStock) {
-                        addToCart(product.id, activeProductQty);
+                    if (avail.isOutOfStock) {
+                        const prodName = product.name;
+                        closeProductModal();
+                        window.openCustomOrderModal((isEl ? 'Παρόμοιο με: ' : 'Similar to: ') + prodName);
+                    } else {
+                        addToCart(product.id, activeProductQty, activeSelectedColor);
                         closeProductModal();
                     }
                 };
@@ -1569,7 +2197,7 @@
             if (activeProductQty < 1) activeProductQty = 1;
             if (activeProduct.availabilityStatus === 'in_stock' && activeProductQty > maxStock) {
                 activeProductQty = maxStock;
-                showToast('Max available stock: ' + maxStock + ' items');
+                showToast((currentLang === 'el' ? 'Μέγιστο διαθέσιμο απόθεμα: ' : 'Max available stock: ') + maxStock);
             }
             updateModalQtyDisplay();
         };
@@ -1594,11 +2222,14 @@
                 card.classList.remove('scale-100');
             }
             activeProduct = null;
+            activeSelectedColor = null;
         };
 
         document.addEventListener('keydown', (e) => {
             if (e.key === 'Escape') {
+                window.closeImageLightbox();
                 closeProductModal();
+                window.closeCustomOrderModal();
                 window.closeProductAdminModal();
                 window.closeCategoriesAdminModal();
                 window.closeOfferAdminModal();
@@ -1634,12 +2265,16 @@
             const duplicatedData = {
                 name: prod.name + ' (Copy)',
                 price: prod.price,
+                originalPrice: prod.originalPrice || null,
                 stock: prod.stock !== undefined ? prod.stock : 5,
                 mainCategory: prod.mainCategory,
                 sizeLabel: prod.sizeLabel || null,
                 availabilityStatus: prod.availabilityStatus || 'in_stock',
                 badge: prod.badge || null,
+                colors: prod.colors ? [...prod.colors] : [],
                 featured: false,
+                viewsCount: 0,
+                cartAddsCount: 0,
                 image: prod.image,
                 images: (prod.images && prod.images.length > 0) ? [...prod.images] : [prod.image],
                 desc: prod.desc || '',
@@ -1673,11 +2308,13 @@
                     document.getElementById('adminProdId').value = prod.id;
                     document.getElementById('adminProdName').value = prod.name;
                     document.getElementById('adminProdPrice').value = prod.price;
+                    document.getElementById('adminProdOriginalPrice').value = prod.originalPrice || '';
                     document.getElementById('adminProdStock').value = prod.stock !== undefined ? prod.stock : 5;
                     document.getElementById('adminProdMainCat').value = prod.mainCategory || (mainCategories[1] ? mainCategories[1].id : '');
                     document.getElementById('adminProdSizeLabel').value = prod.sizeLabel || '';
                     document.getElementById('adminProdStatus').value = prod.availabilityStatus || 'in_stock';
                     document.getElementById('adminProdBadge').value = prod.badge || '';
+                    document.getElementById('adminProdColors').value = (prod.colors && prod.colors.length > 0) ? prod.colors.join(', ') : '';
                     document.getElementById('adminProdFeatured').checked = Boolean(prod.featured);
                     
                     const imgArr = (prod.images && prod.images.length > 0) ? prod.images : (prod.image ? [prod.image] : []);
@@ -1688,8 +2325,10 @@
             } else {
                 heading.innerText = 'Add New Product';
                 document.getElementById('adminProdId').value = '';
+                document.getElementById('adminProdOriginalPrice').value = '';
                 document.getElementById('adminProdStock').value = 5;
                 document.getElementById('adminProdStatus').value = 'in_stock';
+                document.getElementById('adminProdColors').value = '';
                 document.getElementById('adminProdFeatured').checked = false;
             }
 
@@ -1708,11 +2347,15 @@
             const prodId = document.getElementById('adminProdId').value;
             const name = document.getElementById('adminProdName').value.trim();
             const price = parseFloat(document.getElementById('adminProdPrice').value) || 0;
+            const origPriceRaw = document.getElementById('adminProdOriginalPrice').value;
+            const originalPrice = origPriceRaw ? parseFloat(origPriceRaw) : null;
             const stock = parseInt(document.getElementById('adminProdStock').value) || 0;
             const mainCategory = document.getElementById('adminProdMainCat').value;
             const sizeLabel = document.getElementById('adminProdSizeLabel').value.trim() || null;
             const availabilityStatus = document.getElementById('adminProdStatus').value;
             const badge = document.getElementById('adminProdBadge').value.trim() || null;
+            const colorsRaw = document.getElementById('adminProdColors').value;
+            const colors = colorsRaw ? colorsRaw.split(',').map(c => c.trim()).filter(Boolean) : [];
             const featured = document.getElementById('adminProdFeatured').checked;
             
             const rawImages = document.getElementById('adminProdImages').value.split('\n').map(u => u.trim()).filter(Boolean);
@@ -1727,11 +2370,13 @@
             const productData = {
                 name,
                 price,
+                originalPrice,
                 stock,
                 mainCategory,
                 sizeLabel,
                 availabilityStatus,
                 badge,
+                colors,
                 featured,
                 image,
                 images,
@@ -1763,6 +2408,7 @@
                     await deleteDoc(docRef);
 
                     cart = cart.filter(item => String(item.id) !== String(prodId));
+                    saveCartToStorage();
                     renderCart();
                     showToast('Product deleted from cloud.');
                 } catch (err) {
@@ -1772,12 +2418,13 @@
             }
         };
 
-        // Cart Actions
-        window.addToCart = function(productId, quantity = 1) {
+        // Cart Actions (with Color Variants & localStorage persistence)
+        window.addToCart = function(productId, quantity = 1, selectedColor = null) {
             const product = products.find(p => String(p.id) === String(productId));
             if (!product) return;
 
-            const existingIndex = cart.findIndex(item => String(item.id) === String(productId));
+            const colorKey = selectedColor || null;
+            const existingIndex = cart.findIndex(item => String(item.id) === String(productId) && (item.color || null) === colorKey);
             if (existingIndex > -1) {
                 cart[existingIndex].quantity += quantity;
             } else {
@@ -1785,27 +2432,35 @@
                     id: product.id,
                     price: product.price,
                     image: product.image,
+                    color: colorKey,
                     quantity: quantity
                 });
             }
 
+            saveCartToStorage();
             renderCart();
-            showToast('Added: ' + quantity + 'x "' + product.name + '" 🌸');
+            incrementProductStat(product.id, 'cartAddsCount');
+
+            const colorTag = colorKey ? ` (${colorKey})` : '';
+            const prefix = currentLang === 'el' ? 'Προστέθηκε: ' : 'Added: ';
+            showToast(prefix + quantity + 'x "' + product.name + colorTag + '" 🌸');
         };
 
-        window.updateQuantity = function(productId, delta) {
-            const index = cart.findIndex(item => String(item.id) === String(productId));
-            if (index === -1) return;
+        window.updateQuantity = function(index, delta) {
+            if (index < 0 || index >= cart.length) return;
 
             cart[index].quantity += delta;
             if (cart[index].quantity <= 0) {
                 cart.splice(index, 1);
             }
+            saveCartToStorage();
             renderCart();
         };
 
-        window.removeFromCart = function(productId) {
-            cart = cart.filter(item => String(item.id) !== String(productId));
+        window.removeFromCart = function(index) {
+            if (index < 0 || index >= cart.length) return;
+            cart.splice(index, 1);
+            saveCartToStorage();
             renderCart();
         };
 
@@ -1868,10 +2523,12 @@
             const perPcLabel = currentLang === 'el' ? '/ τμχ' : '/ pc';
             const removeTitle = currentLang === 'el' ? 'Αφαίρεση' : 'Remove';
 
-            container.innerHTML = cart.map(item => {
+            container.innerHTML = cart.map((item, idx) => {
                 const product = products.find(p => String(p.id) === String(item.id));
                 const name = product ? product.name : 'Item';
+                const unitPrice = product ? Number(product.price) : Number(item.price);
                 const sizeLabel = product && product.sizeLabel ? ' (' + product.sizeLabel + ')' : '';
+                const colorBadge = item.color ? `<span class="inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-white text-pink-600 border border-pink-200 mb-1">🎨 ${item.color}</span>` : '';
 
                 return `
                 <div class="flex items-center gap-3 bg-pink-50/50 p-3 rounded-2xl border border-pink-100">
@@ -1880,30 +2537,31 @@
                          onerror="this.src='https://placehold.co/100x100/feeef4/e84880?text=PC'">
                     
                     <div class="flex-1 min-w-0">
-                        <h4 class="text-xs font-black text-slate-900 truncate mb-1" title="${name}">
+                        <h4 class="text-xs font-black text-slate-900 truncate mb-0.5" title="${name}">
                             ${name}${sizeLabel}
                         </h4>
+                        ${colorBadge}
                         <div class="text-[11px] text-pink-600 font-bold mb-2">
-                            €${Number(item.price).toFixed(2)} ${perPcLabel}
+                            €${unitPrice.toFixed(2)} ${perPcLabel}
                         </div>
                         
                         <div class="flex items-center gap-2">
                             <div class="flex items-center bg-white border border-pink-200 rounded-lg shadow-xs">
-                                <button onclick="window.updateQuantity('${item.id}', -1)" class="p-1 px-2 text-slate-500 hover:text-pink-600">
+                                <button onclick="window.updateQuantity(${idx}, -1)" class="p-1 px-2 text-slate-500 hover:text-pink-600">
                                     <i data-lucide="minus" class="w-3.5 h-3.5"></i>
                                 </button>
                                 <span class="text-xs font-black px-2 text-slate-800">${item.quantity}</span>
-                                <button onclick="window.updateQuantity('${item.id}', 1)" class="p-1 px-2 text-slate-500 hover:text-pink-600">
+                                <button onclick="window.updateQuantity(${idx}, 1)" class="p-1 px-2 text-slate-500 hover:text-pink-600">
                                     <i data-lucide="plus" class="w-3.5 h-3.5"></i>
                                 </button>
                             </div>
                             <span class="text-xs font-black text-slate-900 ml-auto">
-                                €${(Number(item.price) * item.quantity).toFixed(2)}
+                                €${(unitPrice * item.quantity).toFixed(2)}
                             </span>
                         </div>
                     </div>
 
-                    <button onclick="window.removeFromCart('${item.id}')" class="p-1.5 text-slate-400 hover:text-rose-500 transition-colors" title="${removeTitle}">
+                    <button onclick="window.removeFromCart(${idx})" class="p-1.5 text-slate-400 hover:text-rose-500 transition-colors" title="${removeTitle}">
                         <i data-lucide="trash-2" class="w-4 h-4"></i>
                     </button>
                 </div>
@@ -1940,7 +2598,11 @@
             const phone = (phoneInput && phoneInput.value.trim()) ? phoneInput.value.trim() : '-';
             const city = (cityInput && cityInput.value.trim()) ? cityInput.value.trim() : '-';
             const notes = (notesInput && notesInput.value.trim()) ? notesInput.value.trim() : '-';
-            const totalPrice = cart.reduce((sum, item) => sum + (Number(item.price) * item.quantity), 0).toFixed(2);
+            const totalPrice = cart.reduce((sum, item) => {
+                const prod = products.find(p => String(p.id) === String(item.id));
+                const unitPrice = prod ? Number(prod.price) : Number(item.price);
+                return sum + (unitPrice * item.quantity);
+            }, 0).toFixed(2);
 
             let lines = [
                 '🥐 *NEW ORDER REQUEST | PINK CROISSANT*',
@@ -1951,8 +2613,10 @@
             cart.forEach((item, index) => {
                 const prod = products.find(p => String(p.id) === String(item.id));
                 const prodName = prod ? prod.name : 'Item';
-                const itemTotal = (Number(item.price) * item.quantity).toFixed(2);
-                lines.push((index + 1) + '. ' + prodName + '\n   └ Qty: ' + item.quantity + ' x €' + Number(item.price).toFixed(2) + ' = €' + itemTotal);
+                const unitPrice = prod ? Number(prod.price) : Number(item.price);
+                const colorSuffix = item.color ? ` [Color: ${item.color}]` : '';
+                const itemTotal = (unitPrice * item.quantity).toFixed(2);
+                lines.push((index + 1) + '. ' + prodName + colorSuffix + '\n   └ Qty: ' + item.quantity + ' x €' + unitPrice.toFixed(2) + ' = €' + itemTotal);
             });
 
             lines.push('------------------------------------');
