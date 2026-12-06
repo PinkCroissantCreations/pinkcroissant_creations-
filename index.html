@@ -52,6 +52,20 @@
         ::-webkit-scrollbar-thumb:hover { background: #f4729f; }
         .odd-shadow-sm { box-shadow: 2px 2px 0px #0f172a; }
         .odd-shadow { box-shadow: 4px 4px 0px #0f172a; }
+
+        @keyframes marqueeSlide {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+        .animate-offer-marquee {
+            display: inline-block;
+            white-space: nowrap;
+            padding-left: 100%;
+            animation: marqueeSlide 18s linear infinite;
+        }
+        .animate-offer-marquee:hover {
+            animation-play-state: paused;
+        }
     </style>
 </head>
 <body class="bg-[#fff9fb] text-slate-800 antialiased min-h-screen flex flex-col selection:bg-pink-200 selection:text-pink-800">
@@ -120,6 +134,11 @@
                        oninput="window.handleSearch(this.value)">
             </div>
         </div>
+
+        <!-- Animated Offer Banner (Below Search Bar) -->
+        <div id="promoOfferBar" class="hidden overflow-hidden bg-gradient-to-r from-rose-500 via-pink-500 to-rose-500 text-white py-2 border-t border-pink-300/40 shadow-xs">
+            <div id="promoOfferText" class="animate-offer-marquee text-xs sm:text-sm font-black tracking-wide"></div>
+        </div>
     </header>
 
     <!-- Main Content -->
@@ -156,7 +175,7 @@
                 </div>
                 <div>
                     <h3 class="font-black text-slate-900 text-base">Owner Mode Active</h3>
-                    <p class="text-xs text-slate-600 font-medium">You can add products, manage categories, or edit/delete any item directly on the page.</p>
+                    <p class="text-xs text-slate-600 font-medium">You can add products, manage categories, edit the offer banner, or edit/delete any item directly on the page.</p>
                 </div>
             </div>
             <div class="flex items-center flex-wrap gap-2.5">
@@ -169,6 +188,11 @@
                         class="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
                     <i data-lucide="tags" class="w-4 h-4"></i>
                     <span>Manage Categories</span>
+                </button>
+                <button onclick="window.openOfferAdminModal()" 
+                        class="px-4 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="megaphone" class="w-4 h-4"></i>
+                    <span>Offer Banner</span>
                 </button>
                 <button onclick="window.openPasswordModal()" 
                         class="px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs rounded-2xl shadow-sm transition active:scale-95">
@@ -250,6 +274,46 @@
                     </button>
                 </form>
             </div>
+        </div>
+    </div>
+
+    <!-- OWNER: OFFER BANNER MODAL -->
+    <div id="offerAdminModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-200 relative">
+            <button onclick="window.closeOfferAdminModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-pink-100">
+                <div class="w-10 h-10 rounded-2xl bg-pink-100 text-pink-600 flex items-center justify-center font-black">
+                    <i data-lucide="megaphone" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">Manage Offer Message</h3>
+                    <p class="text-xs text-slate-500 font-medium">Add, edit or remove the scrolling offer bar below the search bar.</p>
+                </div>
+            </div>
+
+            <form onsubmit="window.saveOfferAdmin(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-black text-slate-700 mb-1.5">Offer Message</label>
+                    <input type="text" id="adminOfferInput" placeholder="e.g. ✨ -20% OFF on all crochet items this weekend! ✨"
+                           class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    <p class="text-[10px] text-slate-400 mt-1">Leave empty or click "Remove Offer" to hide the scrolling bar from the site.</p>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="window.removeOfferAdmin()" 
+                            class="px-4 py-3 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-xs font-extrabold flex items-center gap-1.5 transition">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                        <span>Remove Offer</span>
+                    </button>
+                    <button type="submit" 
+                            class="flex-1 gradient-pink hover:brightness-105 text-white py-3 px-4 rounded-xl text-xs font-black shadow-md shadow-pink-200 transition">
+                        Save & Publish
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -660,6 +724,9 @@
         // Firestore Paths
         const productsCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "products");
         const categoriesCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "categories");
+        const offerDocRef = doc(db, "artifacts", "Pink_Croissant", "public", "data", "settings", "offerBanner");
+
+        let currentOfferText = '';
 
         const OWNER_PIN = "7447";
         let isAdminLoggedIn = false;
@@ -713,10 +780,89 @@
         function initApp() {
             updateIgHandleDisplays();
             renderCart();
+            setupFirebaseOfferListener();
             setupFirebaseCategoriesListener();
             setupFirebaseProductsListener();
             if (window.lucide) lucide.createIcons();
         }
+
+        // ================= OFFER BANNER (FIRESTORE + OWNER) =================
+        function setupFirebaseOfferListener() {
+            onSnapshot(offerDocRef, (docSnap) => {
+                if (docSnap.exists() && docSnap.data().text && docSnap.data().text.trim() !== '') {
+                    currentOfferText = docSnap.data().text.trim();
+                } else {
+                    currentOfferText = '';
+                }
+                renderOfferBanner();
+            }, (error) => {
+                console.error("Firestore offer listen error:", error);
+            });
+        }
+
+        function renderOfferBanner() {
+            const bar = document.getElementById('promoOfferBar');
+            const textEl = document.getElementById('promoOfferText');
+            if (!bar || !textEl) return;
+
+            if (currentOfferText) {
+                textEl.innerText = currentOfferText;
+                bar.classList.remove('hidden');
+            } else {
+                textEl.innerText = '';
+                bar.classList.add('hidden');
+            }
+        }
+
+        window.openOfferAdminModal = function() {
+            const modal = document.getElementById('offerAdminModal');
+            const input = document.getElementById('adminOfferInput');
+            if (input) input.value = currentOfferText;
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => input && input.focus(), 100);
+            }
+        };
+
+        window.closeOfferAdminModal = function() {
+            const modal = document.getElementById('offerAdminModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.saveOfferAdmin = async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminOfferInput');
+            const text = input ? input.value.trim() : '';
+
+            try {
+                await setDoc(offerDocRef, {
+                    text: text,
+                    updatedAt: new Date().toISOString()
+                });
+                showToast(text ? 'Offer message published! 🎉' : 'Offer message removed.');
+                window.closeOfferAdminModal();
+            } catch (err) {
+                console.error("Error saving offer banner:", err);
+                showToast("Failed to save offer: " + err.message);
+            }
+        };
+
+        window.removeOfferAdmin = async function() {
+            try {
+                await setDoc(offerDocRef, {
+                    text: '',
+                    updatedAt: new Date().toISOString()
+                });
+                const input = document.getElementById('adminOfferInput');
+                if (input) input.value = '';
+                showToast('Offer message removed.');
+                window.closeOfferAdminModal();
+            } catch (err) {
+                console.error("Error removing offer banner:", err);
+                showToast("Failed to remove offer: " + err.message);
+            }
+        };
 
         // ================= REAL-TIME FIRESTORE LISTENERS =================
         function setupFirebaseCategoriesListener() {
@@ -1184,6 +1330,7 @@
                 closeProductModal();
                 window.closeProductAdminModal();
                 window.closeCategoriesAdminModal();
+                window.closeOfferAdminModal();
                 toggleCartDrawer(false);
             }
         });
