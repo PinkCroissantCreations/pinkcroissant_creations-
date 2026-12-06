@@ -178,18 +178,6 @@
         
         <!-- Hero Banner -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-100 via-[#feeef4] to-pink-50 border border-pink-200 p-7 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center">
-            <!-- Language Toggle Button -->
-            <div class="mb-4 inline-flex items-center bg-white/80 border border-pink-200 rounded-full p-1 shadow-xs">
-                <button type="button" id="bannerLangEn" onclick="window.setGlobalLang('en')" 
-                        class="px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs">
-                    English
-                </button>
-                <button type="button" id="bannerLangEl" onclick="window.setGlobalLang('el')" 
-                        class="px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50">
-                    Ελληνικά
-                </button>
-            </div>
-
             <h2 id="bannerTitle" class="text-3xl sm:text-4xl font-black text-pink-600 tracking-tight mb-3">
                 How to order
             </h2>
@@ -216,8 +204,7 @@
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <button onclick="window.openCustomOrderModal()" 
-                        class="gradient-pink hover:brightness-105 text-white px-5 py-2.5 rounded-full font-black text-xs sm:text-sm flex items-center gap-2 shadow-md shadow-pink-200 transition active:scale-95">
-                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        class="gradient-pink hover:brightness-105 text-white px-5 py-2.5 rounded-full font-black text-xs sm:text-sm flex items-center justify-center shadow-md shadow-pink-200 transition active:scale-95">
                     <span id="customBannerBtnText">Request Custom Order</span>
                 </button>
             </div>
@@ -965,8 +952,6 @@
             // Hero Banner
             const titleEl = document.getElementById('bannerTitle');
             const bodyEl = document.getElementById('bannerBody');
-            const btnEn = document.getElementById('bannerLangEn');
-            const btnEl = document.getElementById('bannerLangEl');
 
             if (isEl) {
                 if (titleEl) titleEl.innerText = 'Πώς να παραγγείλεις';
@@ -974,16 +959,12 @@
                     <p>Όλες οι παραγγελίες γίνονται είτε μέσω Vinted είτε μέσω προσωπικού μηνύματος.</p>
                     <p>Μπορείς να προσθέσεις ό,τι σε ενδιαφέρει να υιοθετήσεις στο καλάθι πατώντας το κουμπί Προσθήκη (Add) και στη συνέχεια, πηγαίνοντας στο καλάθι, μπορείς να πατήσεις το κουμπί Dm Instagram ή Dm TikTok για να μου στείλεις απευθείας αυτά που επέλεξες στο Instagram ή στο TikTok μου! Στη συνέχεια ανεβάζω άμεσα το προϊόν στο Vinted για να γίνει η παραγγελία.</p>
                 `;
-                if (btnEl) btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
-                if (btnEn) btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
             } else {
                 if (titleEl) titleEl.innerText = 'How to order';
                 if (bodyEl) bodyEl.innerHTML = `
                     <p>All orders are placed either via Vinted or via direct message.</p>
                     <p>You can add whatever you'd like to adopt to your cart by clicking the "Add" button, and then go to your cart and click the "Dm Instagram" or "Dm TikTok" button to send me your selected items directly on my Instagram or TikTok! I will then immediately upload the item on Vinted so you can complete your order.</p>
                 `;
-                if (btnEn) btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
-                if (btnEl) btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
             }
 
             // Custom Orders Banner & Modal
@@ -1197,12 +1178,11 @@
 
         // ================= ANALYTICS / STATS TRACKING =================
         async function incrementProductStat(productId, fieldName) {
-            if (isAdminLoggedIn) return; // Don't inflate stats while owner is testing
+            if (isAdminLoggedIn) return;
             try {
                 const docRef = doc(productsCollectionRef, String(productId));
                 await setDoc(docRef, { [fieldName]: increment(1) }, { merge: true });
             } catch (e) {
-                // Silent fail if unauthenticated rules restrict public writes
             }
         }
 
