@@ -218,7 +218,7 @@
                 </div>
                 <div>
                     <h3 class="font-black text-slate-900 text-base">Owner Mode Active</h3>
-                    <p class="text-xs text-slate-600 font-medium">Manage products, stock, discounts, stats (👁️ views / 🛍️ cart adds), top bar & offers.</p>
+                    <p class="text-xs text-slate-600 font-medium">Manage products, Adopted Archive listings, Made to Order global note, top bar & offers.</p>
                 </div>
             </div>
             <div class="flex items-center flex-wrap gap-2">
@@ -231,6 +231,11 @@
                         class="px-3.5 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
                     <i data-lucide="tags" class="w-4 h-4"></i>
                     <span>Manage Categories</span>
+                </button>
+                <button onclick="window.openMadeToOrderAdminModal()" 
+                        class="px-3.5 py-2.5 bg-sky-500 hover:bg-sky-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="clock" class="w-4 h-4"></i>
+                    <span>Made to Order Msg</span>
                 </button>
                 <button onclick="window.openAnnouncementAdminModal()" 
                         class="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
@@ -415,6 +420,50 @@
         </div>
     </div>
 
+    <!-- OWNER: GLOBAL MADE TO ORDER MESSAGE MODAL -->
+    <div id="madeToOrderAdminModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-200 relative">
+            <button onclick="window.closeMadeToOrderAdminModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-pink-100">
+                <div class="w-10 h-10 rounded-2xl bg-sky-100 text-sky-600 flex items-center justify-center font-black">
+                    <i data-lucide="clock" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">Made to Order Message</h3>
+                    <p class="text-xs text-slate-500 font-medium">This note automatically appears at the end of the description of every "Made to Order" product.</p>
+                </div>
+            </div>
+
+            <form onsubmit="window.saveMadeToOrderAdmin(event)" class="space-y-3.5 text-xs">
+                <div>
+                    <label class="block font-black text-slate-700 mb-1">English Message *</label>
+                    <textarea id="adminMtoEnInput" rows="2" required placeholder="e.g. ✨ Made to order! Handmade with love just for you — crafting time is usually 3–5 days."
+                              class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div>
+                    <label class="block font-black text-slate-700 mb-1">Greek Message (Ελληνικά) *</label>
+                    <textarea id="adminMtoElInput" rows="2" required placeholder="π.χ. ✨ Φτιάχνεται κατόπιν παραγγελίας! Χρόνος κατασκευής συνήθως 3–5 ημέρες."
+                              class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="window.resetMadeToOrderAdmin()" 
+                            class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+                        Reset Default
+                    </button>
+                    <button type="submit" 
+                            class="flex-1 gradient-pink hover:brightness-105 text-white py-3 px-4 rounded-xl text-xs font-black shadow-md shadow-pink-200 transition">
+                        Update All Made to Order Items
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
     <!-- OWNER: TOP ANNOUNCEMENT BAR MODAL -->
     <div id="announcementAdminModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-200 relative">
@@ -594,7 +643,7 @@
                         <select id="adminProdStatus" class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                             <option value="in_stock">In Stock</option>
                             <option value="made_to_order">Made to Order</option>
-                            <option value="out_of_stock">Sold Out / Adopted</option>
+                            <option value="out_of_stock">Sold Out (Out of Materials)</option>
                         </select>
                     </div>
                     <div>
@@ -611,11 +660,20 @@
                     <p class="text-[10px] text-slate-400 mt-0.5">Visitors will pick their preferred color before adding to cart.</p>
                 </div>
 
-                <div class="flex items-center gap-2 bg-pink-50/50 p-3 rounded-xl border border-pink-100">
-                    <input type="checkbox" id="adminProdFeatured" class="w-4 h-4 accent-pink-500 rounded cursor-pointer">
-                    <label for="adminProdFeatured" class="font-extrabold text-slate-700 cursor-pointer flex items-center gap-1">
-                        <span>📌 Pin to top of shop (Featured)</span>
-                    </label>
+                <div class="space-y-2 bg-pink-50/50 p-3 rounded-xl border border-pink-100">
+                    <div class="flex items-center gap-2">
+                        <input type="checkbox" id="adminProdFeatured" class="w-4 h-4 accent-pink-500 rounded cursor-pointer">
+                        <label for="adminProdFeatured" class="font-extrabold text-slate-700 cursor-pointer flex items-center gap-1">
+                            <span>📌 Pin to top of shop (Featured)</span>
+                        </label>
+                    </div>
+                    <div class="flex items-start gap-2 pt-1 border-t border-pink-100/80">
+                        <input type="checkbox" id="adminProdIsAdoptedArchive" class="w-4 h-4 mt-0.5 accent-pink-500 rounded cursor-pointer">
+                        <label for="adminProdIsAdoptedArchive" class="font-extrabold text-slate-700 cursor-pointer leading-snug">
+                            <span>🌸 List in Adopted Archive (Past sold creation)</span>
+                            <span class="block text-[10px] font-medium text-slate-500">Check this ONLY if this listing is a past sold piece for the Adopted Archive tab. Regular "Sold Out" items stay in their normal category.</span>
+                        </label>
+                    </div>
                 </div>
 
                 <div>
@@ -706,6 +764,12 @@
                         </h4>
                         <p id="modalDesc" class="text-xs text-slate-600 leading-relaxed font-medium"></p>
                         
+                        <!-- Global Made to Order Notice (Auto-shown when status === 'made_to_order') -->
+                        <div id="modalMadeToOrderNotice" class="hidden bg-sky-50/90 border border-sky-200 rounded-xl p-2.5 text-xs text-sky-800 font-bold flex items-start gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
+                            <span id="modalMadeToOrderNoticeText"></span>
+                        </div>
+
                         <ul class="space-y-1 text-xs text-slate-500 font-semibold pt-1">
                             <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat1">100% handmade creations</span></li>
                             <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat2">Hypoallergenic quality materials</span></li>
@@ -1042,6 +1106,12 @@
             if (mQtyL) mQtyL.innerText = isEl ? 'Ποσότητα:' : 'Quantity:';
             if (mTotL) mTotL.innerText = isEl ? 'Συνολικό Κόστος:' : 'Total Cost:';
 
+            // Update Made to Order note inside modal if open
+            const mtoNoticeText = document.getElementById('modalMadeToOrderNoticeText');
+            if (mtoNoticeText && activeProduct && activeProduct.availabilityStatus === 'made_to_order') {
+                mtoNoticeText.innerText = getMadeToOrderNotice();
+            }
+
             // Cart Drawer Labels
             const cartBtnEn = document.getElementById('cartLangEn');
             const cartBtnEl = document.getElementById('cartLangEl');
@@ -1068,7 +1138,7 @@
                 if (custNotes) custNotes.placeholder = 'Σημειώσεις (π.χ. αγαπημένο χρώμα, μέγεθος, συσκευασία δώρου)';
                 if (subLabel) subLabel.innerText = 'Μερικό Σύνολο';
                 if (shipLabel) shipLabel.innerText = 'Αποστολή';
-                if (shipVal) shipVal.innerText = 'Κατόπιν συνεννόησης σε DM';
+                if (shipVal) shipVal.innerText = 'Κατόπιν συνεννόσης σε DM';
                 if (totLabel) totLabel.innerText = 'Σύνολο Παραγγελίας';
                 if (copyBtnText) copyBtnText.innerText = 'Αντιγραφή Μηνύματος Παραγγελίας';
             } else {
@@ -1100,10 +1170,20 @@
         const categoriesCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "categories");
         const offerDocRef = doc(db, "artifacts", "Pink_Croissant", "public", "data", "settings", "offerBanner");
         const announcementDocRef = doc(db, "artifacts", "Pink_Croissant", "public", "data", "settings", "topAnnouncement");
+        const madeToOrderDocRef = doc(db, "artifacts", "Pink_Croissant", "public", "data", "settings", "madeToOrderNote");
 
         const DEFAULT_ANNOUNCEMENT = '🥐 Welcome to my handmade creations List 🥐';
+        const DEFAULT_MTO_EN = '✨ This item is Made to Order! Handmade with love especially for you — please allow a few days for crafting before shipping.';
+        const DEFAULT_MTO_EL = '✨ Αυτό το προϊόν φτιάχνεται κατόπιν παραγγελίας (Made to Order)! Χρειάζονται λίγες ημέρες για να ετοιμαστεί χειροποίητα ειδικά για εσένα.';
+
         let currentAnnouncementText = DEFAULT_ANNOUNCEMENT;
         let currentOfferText = '';
+        let currentMtoEn = DEFAULT_MTO_EN;
+        let currentMtoEl = DEFAULT_MTO_EL;
+
+        function getMadeToOrderNotice() {
+            return currentLang === 'el' ? currentMtoEl : currentMtoEn;
+        }
 
         const OWNER_PIN = "7447";
         let isAdminLoggedIn = false;
@@ -1136,12 +1216,20 @@
             const status = product.availabilityStatus || 'in_stock';
             const isEl = currentLang === 'el';
 
-            if (status === 'out_of_stock' || (product.stock !== undefined && product.stock <= 0)) {
+            if (product.isAdoptedArchive) {
+                return {
+                    class: 'bg-pink-50 text-pink-700 border-pink-200',
+                    dotClass: 'bg-pink-500',
+                    icon: 'heart',
+                    label: isEl ? 'Υιοθετήθηκε' : 'Adopted',
+                    isOutOfStock: true
+                };
+            } else if (status === 'out_of_stock' || (product.stock !== undefined && product.stock <= 0)) {
                 return {
                     class: 'bg-rose-50 text-rose-700 border-rose-200',
                     dotClass: 'bg-rose-500',
                     icon: 'slash',
-                    label: isEl ? 'Υιοθετήθηκε' : 'Adopted',
+                    label: isEl ? 'Εξαντλημένο' : 'Sold Out',
                     isOutOfStock: true
                 };
             } else if (status === 'made_to_order') {
@@ -1169,12 +1257,90 @@
             updateIgHandleDisplays();
             updateWishlistHeaderUI();
             window.setGlobalLang(currentLang);
+            setupFirebaseMadeToOrderListener();
             setupFirebaseAnnouncementListener();
             setupFirebaseOfferListener();
             setupFirebaseCategoriesListener();
             setupFirebaseProductsListener();
             if (window.lucide) lucide.createIcons();
         }
+
+        // ================= GLOBAL MADE TO ORDER MESSAGE (FIRESTORE + OWNER) =================
+        function setupFirebaseMadeToOrderListener() {
+            onSnapshot(madeToOrderDocRef, (docSnap) => {
+                if (docSnap.exists()) {
+                    const data = docSnap.data();
+                    currentMtoEn = (data.en && data.en.trim()) ? data.en.trim() : DEFAULT_MTO_EN;
+                    currentMtoEl = (data.el && data.el.trim()) ? data.el.trim() : DEFAULT_MTO_EL;
+                } else {
+                    currentMtoEn = DEFAULT_MTO_EN;
+                    currentMtoEl = DEFAULT_MTO_EL;
+                }
+                renderProducts();
+                const mtoNoticeText = document.getElementById('modalMadeToOrderNoticeText');
+                if (mtoNoticeText && activeProduct && activeProduct.availabilityStatus === 'made_to_order') {
+                    mtoNoticeText.innerText = getMadeToOrderNotice();
+                }
+            }, (error) => {
+                console.error("Firestore MTO listen error:", error);
+            });
+        }
+
+        window.openMadeToOrderAdminModal = function() {
+            const modal = document.getElementById('madeToOrderAdminModal');
+            const enInp = document.getElementById('adminMtoEnInput');
+            const elInp = document.getElementById('adminMtoElInput');
+            if (enInp) enInp.value = currentMtoEn;
+            if (elInp) elInp.value = currentMtoEl;
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => enInp && enInp.focus(), 100);
+            }
+        };
+
+        window.closeMadeToOrderAdminModal = function() {
+            const modal = document.getElementById('madeToOrderAdminModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.saveMadeToOrderAdmin = async function(e) {
+            e.preventDefault();
+            const enText = (document.getElementById('adminMtoEnInput')?.value || '').trim() || DEFAULT_MTO_EN;
+            const elText = (document.getElementById('adminMtoElInput')?.value || '').trim() || DEFAULT_MTO_EL;
+
+            try {
+                await setDoc(madeToOrderDocRef, {
+                    en: enText,
+                    el: elText,
+                    updatedAt: new Date().toISOString()
+                });
+                showToast('Updated Made to Order message for all items! ✨');
+                window.closeMadeToOrderAdminModal();
+            } catch (err) {
+                console.error("Error saving MTO note:", err);
+                showToast("Failed to save message: " + err.message);
+            }
+        };
+
+        window.resetMadeToOrderAdmin = async function() {
+            try {
+                await setDoc(madeToOrderDocRef, {
+                    en: DEFAULT_MTO_EN,
+                    el: DEFAULT_MTO_EL,
+                    updatedAt: new Date().toISOString()
+                });
+                const enInp = document.getElementById('adminMtoEnInput');
+                const elInp = document.getElementById('adminMtoElInput');
+                if (enInp) enInp.value = DEFAULT_MTO_EN;
+                if (elInp) elInp.value = DEFAULT_MTO_EL;
+                showToast('Restored default Made to Order message.');
+                window.closeMadeToOrderAdminModal();
+            } catch (err) {
+                console.error("Error resetting MTO note:", err);
+                showToast("Failed to reset message: " + err.message);
+            }
+        };
 
         // ================= ANALYTICS / STATS TRACKING =================
         async function incrementProductStat(productId, fieldName) {
@@ -1756,7 +1922,7 @@
                     availabilityStatus: nextStatus,
                     updatedAt: new Date().toISOString()
                 }, { merge: true });
-                showToast(nextStock === 0 ? 'Marked as Adopted / Sold Out!' : `Stock reduced to ${nextStock} pcs`);
+                showToast(nextStock === 0 ? 'Marked as Sold Out (remains in category)' : `Stock reduced to ${nextStock} pcs`);
             } catch (err) {
                 console.error("Quick stock error:", err);
                 showToast("Failed to update stock: " + err.message);
@@ -1777,7 +1943,7 @@
                     availabilityStatus: nextStatus,
                     updatedAt: new Date().toISOString()
                 }, { merge: true });
-                showToast(isCurrentlyOut ? 'Restored to In Stock!' : 'Marked as Adopted / Sold Out!');
+                showToast(isCurrentlyOut ? 'Restored to In Stock!' : 'Marked as Sold Out!');
             } catch (err) {
                 console.error("Quick sold out error:", err);
                 showToast("Failed to update status: " + err.message);
@@ -1793,13 +1959,16 @@
             const isEl = currentLang === 'el';
 
             let filtered = products.filter(p => {
-                const status = p.availabilityStatus || 'in_stock';
-                const isSoldOut = status === 'out_of_stock' || (p.stock !== undefined && p.stock <= 0);
+                const isArchiveItem = Boolean(p.isAdoptedArchive);
 
+                // Adopted Archive shows ONLY separate listings explicitly marked for Adopted Archive
                 if (adoptedOnly) {
-                    if (!isSoldOut) return false;
+                    if (!isArchiveItem) return false;
                 } else {
+                    if (isArchiveItem) return false;
                     if (currentMainCategory !== 'all' && p.mainCategory !== currentMainCategory) return false;
+                    const status = p.availabilityStatus || 'in_stock';
+                    const isSoldOut = status === 'out_of_stock' || (p.stock !== undefined && p.stock <= 0);
                     if (inStockOnly && (status !== 'in_stock' || isSoldOut)) return false;
                 }
 
@@ -1851,11 +2020,13 @@
                 const hasDiscount = prod.originalPrice && Number(prod.originalPrice) > Number(prod.price);
                 const viewsCount = prod.viewsCount || 0;
                 const cartAddsCount = prod.cartAddsCount || 0;
+                const isMto = prod.availabilityStatus === 'made_to_order' && !prod.isAdoptedArchive;
 
                 const priceLabel = isEl ? 'Τιμή' : 'Price';
                 const detailsLabel = isEl ? 'Λεπτομέρειες' : 'Details';
                 const addLabel = isEl ? 'Προσθήκη' : 'Add';
                 const requestSimilarLabel = isEl ? 'Ζήτα Παρόμοιο' : 'Request Similar';
+                const soldOutBtnLabel = isEl ? 'Εξαντλημένο' : 'Sold Out';
 
                 return `
                 <div class="group bg-white rounded-3xl border ${prod.featured ? 'border-pink-300 ring-2 ring-pink-100' : 'border-pink-100'} overflow-hidden shadow-xs hover:shadow-xl hover:border-pink-300 transition-all duration-300 flex flex-col justify-between cursor-pointer relative" onclick="window.openProductModal('${prod.id}')">
@@ -1876,11 +2047,13 @@
                                     <i data-lucide="trash-2" class="w-3 h-3"></i>
                                 </button>
                             </div>
-                            <div class="flex items-center gap-1 bg-slate-900/85 backdrop-blur-md px-2 py-1 rounded-xl shadow-md text-white text-[10px] font-extrabold">
-                                <button onclick="window.quickDecrementStock('${prod.id}')" title="Decrease Stock by 1" class="px-1.5 py-0.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-md font-black">-1</button>
-                                <button onclick="window.quickMarkSoldOut('${prod.id}')" title="Toggle Adopted / In Stock" class="px-1.5 py-0.5 ${avail.isOutOfStock ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'} rounded-md font-black">${avail.isOutOfStock ? 'Restock' : 'Sold'}</button>
-                                <span class="ml-auto text-slate-300" title="Views / Cart Adds">👁️${viewsCount} 🛍️${cartAddsCount}</span>
-                            </div>
+                            ${!prod.isAdoptedArchive ? `
+                                <div class="flex items-center gap-1 bg-slate-900/85 backdrop-blur-md px-2 py-1 rounded-xl shadow-md text-white text-[10px] font-extrabold">
+                                    <button onclick="window.quickDecrementStock('${prod.id}')" title="Decrease Stock by 1" class="px-1.5 py-0.5 bg-amber-500 hover:bg-amber-400 text-slate-950 rounded-md font-black">-1</button>
+                                    <button onclick="window.quickMarkSoldOut('${prod.id}')" title="Toggle Sold Out / In Stock" class="px-1.5 py-0.5 ${avail.isOutOfStock ? 'bg-emerald-500 text-white' : 'bg-rose-500 text-white'} rounded-md font-black">${avail.isOutOfStock ? 'Restock' : 'Sold'}</button>
+                                    <span class="ml-auto text-slate-300" title="Views / Cart Adds">👁️${viewsCount} 🛍️${cartAddsCount}</span>
+                                </div>
+                            ` : ''}
                         </div>
                     ` : ''}
 
@@ -1938,6 +2111,11 @@
                             <p class="text-xs text-slate-500 font-medium leading-relaxed mb-2 line-clamp-2">
                                 ${prod.desc || ''}
                             </p>
+                            ${isMto ? `
+                                <p class="text-[11px] text-sky-700 bg-sky-50 border border-sky-100 rounded-xl px-2.5 py-1.5 font-bold leading-snug mb-2">
+                                    ${getMadeToOrderNotice()}
+                                </p>
+                            ` : ''}
                             ${prod.colors && prod.colors.length > 0 ? `
                                 <div class="flex flex-wrap gap-1 pt-1">
                                     ${prod.colors.slice(0, 3).map(c => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-pink-600 border border-pink-100">${c}</span>`).join('')}
@@ -1957,18 +2135,22 @@
                                 </div>
                             </div>
                             
-                            ${avail.isOutOfStock ? `
+                            ${prod.isAdoptedArchive ? `
                                 <button onclick="window.openCustomOrderModal('${(isEl ? 'Παρόμοιο με: ' : 'Similar to: ') + prod.name.replace(/'/g, "\\'")}')" 
                                         class="bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 text-[11px] font-black px-3 py-2 rounded-2xl transition">
                                     ${requestSimilarLabel}
                                 </button>
+                            ` : (avail.isOutOfStock ? `
+                                <span class="bg-slate-100 text-slate-400 text-xs font-black px-3.5 py-2 rounded-2xl cursor-not-allowed">
+                                    ${soldOutBtnLabel}
+                                </span>
                             ` : `
                                 <button onclick="${prod.colors && prod.colors.length > 0 ? `window.openProductModal('${prod.id}')` : `window.addToCart('${prod.id}', 1)`}" 
                                         class="gradient-pink hover:brightness-105 text-white text-xs font-black px-4 py-2.5 rounded-2xl flex items-center gap-1.5 shadow-md shadow-pink-200 active:scale-95 transition-all">
                                     <i data-lucide="plus" class="w-4 h-4"></i>
                                     <span>${addLabel}</span>
                                 </button>
-                            `}
+                            `)}
                         </div>
                     </div>
                 </div>
@@ -2053,6 +2235,8 @@
             const price = document.getElementById('modalPrice');
             const origPrice = document.getElementById('modalOriginalPrice');
             const desc = document.getElementById('modalDesc');
+            const mtoNotice = document.getElementById('modalMadeToOrderNotice');
+            const mtoNoticeText = document.getElementById('modalMadeToOrderNoticeText');
             const catBadge = document.getElementById('modalCategoryBadge');
             const sizeBadge = document.getElementById('modalSizeBadge');
             const availBadge = document.getElementById('modalAvailabilityBadge');
@@ -2074,6 +2258,16 @@
                 }
             }
             if (desc) desc.innerText = product.desc || '';
+
+            // Global Made to Order Notice in Modal
+            if (mtoNotice && mtoNoticeText) {
+                if (product.availabilityStatus === 'made_to_order' && !product.isAdoptedArchive) {
+                    mtoNoticeText.innerText = getMadeToOrderNotice();
+                    mtoNotice.classList.remove('hidden');
+                } else {
+                    mtoNotice.classList.add('hidden');
+                }
+            }
 
             const catObj = mainCategories.find(c => c.id === product.mainCategory);
             if (catBadge) catBadge.innerText = catObj ? catObj.name : 'Handmade';
@@ -2105,7 +2299,7 @@
             renderModalColorSwatches();
             updateModalWishlistButton();
 
-            if (avail.isOutOfStock) {
+            if (product.isAdoptedArchive) {
                 if (qtyRow) qtyRow.classList.add('hidden');
                 if (totalRow) totalRow.classList.add('hidden');
                 if (addBtn) {
@@ -2113,6 +2307,14 @@
                     addBtn.className = "w-full bg-pink-50 hover:bg-pink-100 text-pink-600 border border-pink-200 py-3 px-5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 transition-all cursor-pointer";
                 }
                 if (addBtnText) addBtnText.innerText = isEl ? "Ζήτα Παρόμοιο (Custom Order)" : "Request Similar (Custom Order)";
+            } else if (avail.isOutOfStock) {
+                if (qtyRow) qtyRow.classList.add('hidden');
+                if (totalRow) totalRow.classList.add('hidden');
+                if (addBtn) {
+                    addBtn.disabled = true;
+                    addBtn.className = "w-full bg-slate-100 text-slate-400 py-3 px-5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 cursor-not-allowed";
+                }
+                if (addBtnText) addBtnText.innerText = isEl ? "Εξαντλημένο" : "Sold Out";
             } else {
                 if (qtyRow) qtyRow.classList.remove('hidden');
                 if (totalRow) totalRow.classList.remove('hidden');
@@ -2136,11 +2338,11 @@
 
             if (addBtn) {
                 addBtn.onclick = () => {
-                    if (avail.isOutOfStock) {
+                    if (product.isAdoptedArchive) {
                         const prodName = product.name;
                         closeProductModal();
                         window.openCustomOrderModal((isEl ? 'Παρόμοιο με: ' : 'Similar to: ') + prodName);
-                    } else {
+                    } else if (!avail.isOutOfStock) {
                         addToCart(product.id, activeProductQty, activeSelectedColor);
                         closeProductModal();
                     }
@@ -2212,6 +2414,7 @@
                 window.closeCustomOrderModal();
                 window.closeProductAdminModal();
                 window.closeCategoriesAdminModal();
+                window.closeMadeToOrderAdminModal();
                 window.closeOfferAdminModal();
                 window.closeAnnouncementAdminModal();
                 toggleCartDrawer(false);
@@ -2253,6 +2456,7 @@
                 badge: prod.badge || null,
                 colors: prod.colors ? [...prod.colors] : [],
                 featured: false,
+                isAdoptedArchive: Boolean(prod.isAdoptedArchive),
                 viewsCount: 0,
                 cartAddsCount: 0,
                 image: prod.image,
@@ -2296,6 +2500,7 @@
                     document.getElementById('adminProdBadge').value = prod.badge || '';
                     document.getElementById('adminProdColors').value = (prod.colors && prod.colors.length > 0) ? prod.colors.join(', ') : '';
                     document.getElementById('adminProdFeatured').checked = Boolean(prod.featured);
+                    document.getElementById('adminProdIsAdoptedArchive').checked = Boolean(prod.isAdoptedArchive);
                     
                     const imgArr = (prod.images && prod.images.length > 0) ? prod.images : (prod.image ? [prod.image] : []);
                     document.getElementById('adminProdImages').value = imgArr.join('\n');
@@ -2310,6 +2515,7 @@
                 document.getElementById('adminProdStatus').value = 'in_stock';
                 document.getElementById('adminProdColors').value = '';
                 document.getElementById('adminProdFeatured').checked = false;
+                document.getElementById('adminProdIsAdoptedArchive').checked = adoptedOnly;
             }
 
             modal.classList.remove('hidden');
@@ -2337,6 +2543,7 @@
             const colorsRaw = document.getElementById('adminProdColors').value;
             const colors = colorsRaw ? colorsRaw.split(',').map(c => c.trim()).filter(Boolean) : [];
             const featured = document.getElementById('adminProdFeatured').checked;
+            const isAdoptedArchive = document.getElementById('adminProdIsAdoptedArchive').checked;
             
             const rawImages = document.getElementById('adminProdImages').value.split('\n').map(u => u.trim()).filter(Boolean);
             const image = rawImages[0] || 'https://placehold.co/600x400/feeef4/e84880?text=Pink+Croissant';
@@ -2358,6 +2565,7 @@
                 badge,
                 colors,
                 featured,
+                isAdoptedArchive,
                 image,
                 images,
                 desc,
