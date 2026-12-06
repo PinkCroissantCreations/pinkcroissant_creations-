@@ -120,15 +120,25 @@
         
         <!-- Hero Banner -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-100 via-[#feeef4] to-pink-50 border border-pink-200 p-8 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center">
-            <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/80 border border-pink-200 text-pink-600 text-xs font-extrabold mb-3">
-                <span>Handmade with Love</span>
+            <!-- Language Toggle Button -->
+            <div class="mb-4 inline-flex items-center bg-white/80 border border-pink-200 rounded-full p-1 shadow-xs">
+                <button type="button" id="bannerLangEn" onclick="window.setBannerLang('en')" 
+                        class="px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs">
+                    English
+                </button>
+                <button type="button" id="bannerLangEl" onclick="window.setBannerLang('el')" 
+                        class="px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50">
+                    Ελληνικά
+                </button>
             </div>
-            <h2 class="text-3xl sm:text-4xl font-black text-pink-600 tracking-tight mb-2">
-                Find your own taste !
+
+            <h2 id="bannerTitle" class="text-3xl sm:text-4xl font-black text-pink-600 tracking-tight mb-3">
+                How to order
             </h2>
-            <p class="text-xs sm:text-sm text-pink-400 font-bold leading-relaxed max-w-xl">
-                Browse my creations below. Click any item to view details, add to cart and send your order request via Instagram DMs !
-            </p>
+            <div id="bannerBody" class="text-xs sm:text-sm text-pink-500 font-bold leading-relaxed max-w-2xl space-y-2">
+                <p>All orders are placed either via Vinted or via direct message.</p>
+                <p>You can add whatever you'd like to adopt to your cart by clicking the "Add" button, and then go to your cart and click the "Dm Instagram" or "Dm TikTok" button to send me your selected items directly on my Instagram or TikTok! I will then immediately upload the item on Vinted so you can complete your order.</p>
+            </div>
         </div>
 
         <!-- OWNER MODE PANEL -->
@@ -546,6 +556,32 @@
         const app = initializeApp(firebaseConfig);
         const auth = getAuth(app);
         const db = getFirestore(app);
+
+        // Banner Language Toggle
+        window.setBannerLang = function(lang) {
+            const titleEl = document.getElementById('bannerTitle');
+            const bodyEl = document.getElementById('bannerBody');
+            const btnEn = document.getElementById('bannerLangEn');
+            const btnEl = document.getElementById('bannerLangEl');
+
+            if (lang === 'el') {
+                titleEl.innerText = 'Πώς να παραγγείλεις';
+                bodyEl.innerHTML = `
+                    <p>Όλες οι παραγγελίες γίνονται είτε μέσω Vinted είτε μέσω προσωπικού μηνύματος.</p>
+                    <p>Μπορείς να προσθέσεις ό,τι σε ενδιαφέρει να υιοθετήσεις στο καλάθι πατώντας το κουμπί Add και στη συνέχεια, πηγαίνοντας στο καλάθι, μπορείς να πατήσεις το κουμπί Dm Instagram ή Dm TikTok για να μου στείλεις απευθείας αυτά που επέλεξες στο Instagram ή στο TikTok μου! Στη συνέχεια ανεβάζω άμεσα το προϊόν στο Vinted για να γίνει η παραγγελία.</p>
+                `;
+                btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
+                btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
+            } else {
+                titleEl.innerText = 'How to order';
+                bodyEl.innerHTML = `
+                    <p>All orders are placed either via Vinted or via direct message.</p>
+                    <p>You can add whatever you'd like to adopt to your cart by clicking the "Add" button, and then go to your cart and click the "Dm Instagram" or "Dm TikTok" button to send me your selected items directly on my Instagram or TikTok! I will then immediately upload the item on Vinted so you can complete your order.</p>
+                `;
+                btnEn.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all gradient-pink text-white shadow-xs';
+                btnEl.className = 'px-3.5 py-1 rounded-full text-xs font-extrabold transition-all text-pink-600 hover:bg-pink-50';
+            }
+        };
 
         // Firestore Paths
         const productsCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "products");
