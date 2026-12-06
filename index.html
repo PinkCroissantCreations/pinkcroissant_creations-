@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -99,7 +99,7 @@
             <div class="hidden lg:flex items-center flex-1 max-w-sm mx-4">
                 <div class="relative w-full">
                     <i data-lucide="search" class="w-4 h-4 text-pink-300 absolute left-4 top-1/2 -translate-y-1/2"></i>
-                    <input type="text" id="searchInputDesktop" placeholder="Search..." 
+                    <input type="text" id="searchInputDesktop" placeholder="Αναζήτηση δημιουργιών..." 
                            class="w-full bg-pink-50/60 border border-pink-200 text-sm rounded-full pl-11 pr-4 py-2 text-slate-700 placeholder-pink-300 focus:outline-none focus:ring-2 focus:ring-pink-300 focus:border-pink-400 transition-all"
                            oninput="window.handleSearch(this.value)">
                 </div>
@@ -107,15 +107,15 @@
 
             <!-- Actions: Language, Socials, Wishlist & Cart Button -->
             <div class="flex items-center gap-1.5 sm:gap-2">
-                <!-- Global Language Switcher -->
+                <!-- Global Language Switcher (1st: ΕΛ, 2nd: EN) -->
                 <div class="hidden sm:inline-flex items-center bg-pink-50/80 border border-pink-200 rounded-full p-0.5">
-                    <button type="button" id="headerLangEn" onclick="window.setGlobalLang('en')" 
-                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white shadow-2xs">
-                        EN
-                    </button>
                     <button type="button" id="headerLangEl" onclick="window.setGlobalLang('el')" 
-                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-100">
+                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white shadow-2xs">
                         ΕΛ
+                    </button>
+                    <button type="button" id="headerLangEn" onclick="window.setGlobalLang('en')" 
+                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-100">
+                        EN
                     </button>
                 </div>
 
@@ -138,7 +138,7 @@
                 <button onclick="window.toggleCartDrawer(true)" 
                         class="relative flex items-center gap-2 gradient-pink hover:brightness-105 text-white px-3.5 sm:px-5 py-2 sm:py-2.5 rounded-full font-bold shadow-md shadow-pink-300/40 transition-transform active:scale-95">
                     <i data-lucide="shopping-bag" class="w-4 h-4 sm:w-5 sm:h-5"></i>
-                    <span class="hidden sm:inline text-sm" id="navCartLabel">Cart</span>
+                    <span class="hidden sm:inline text-sm" id="navCartLabel">Καλάθι</span>
                     <span id="cartCountBadge" class="bg-white text-pink-600 text-xs font-black px-2 sm:px-2.5 py-0.5 rounded-full shadow-sm">
                         0
                     </span>
@@ -150,19 +150,19 @@
         <div class="p-2.5 border-t border-pink-100 lg:hidden bg-white/90 px-4 flex items-center gap-2">
             <div class="relative flex-1">
                 <i data-lucide="search" class="w-4 h-4 text-pink-300 absolute left-3.5 top-1/2 -translate-y-1/2"></i>
-                <input type="text" id="searchInputMobile" placeholder="Search..." 
+                <input type="text" id="searchInputMobile" placeholder="Αναζήτηση δημιουργιών..." 
                        class="w-full bg-pink-50/50 border border-pink-200 text-sm rounded-full pl-10 pr-4 py-1.5 text-slate-700 focus:outline-none focus:ring-2 focus:ring-pink-300"
                        oninput="window.handleSearch(this.value)">
             </div>
-            <!-- Mobile Global Language Switcher -->
+            <!-- Mobile Global Language Switcher (1st: ΕΛ, 2nd: EN) -->
             <div class="sm:hidden inline-flex items-center bg-pink-50 border border-pink-200 rounded-full p-0.5 shrink-0">
-                <button type="button" id="mobileLangEn" onclick="window.setGlobalLang('en')" 
-                        class="px-2 py-1 rounded-full text-[10px] font-extrabold transition-all gradient-pink text-white">
-                    EN
-                </button>
                 <button type="button" id="mobileLangEl" onclick="window.setGlobalLang('el')" 
-                        class="px-2 py-1 rounded-full text-[10px] font-extrabold transition-all text-pink-600">
+                        class="px-2 py-1 rounded-full text-[10px] font-extrabold transition-all gradient-pink text-white">
                     ΕΛ
+                </button>
+                <button type="button" id="mobileLangEn" onclick="window.setGlobalLang('en')" 
+                        class="px-2 py-1 rounded-full text-[10px] font-extrabold transition-all text-pink-600">
+                    EN
                 </button>
             </div>
         </div>
@@ -179,11 +179,11 @@
         <!-- Hero Banner -->
         <div class="relative overflow-hidden rounded-3xl bg-gradient-to-br from-pink-100 via-[#feeef4] to-pink-50 border border-pink-200 p-7 sm:p-10 shadow-sm text-center flex flex-col items-center justify-center">
             <h2 id="bannerTitle" class="text-3xl sm:text-4xl font-black text-pink-600 tracking-tight mb-3">
-                How to order
+                Πώς να παραγγείλεις
             </h2>
             <div id="bannerBody" class="text-xs sm:text-sm text-pink-500 font-bold leading-relaxed max-w-2xl space-y-2">
-                <p>All orders are placed either via Vinted or via direct message.</p>
-                <p>You can add whatever you'd like to adopt to your cart by clicking the "Add" button, and then go to your cart and click the "Dm Instagram" or "Dm TikTok" button to send me your selected items directly on my Instagram or TikTok! I will then immediately upload the item on Vinted so you can complete your order.</p>
+                <p>Όλες οι παραγγελίες γίνονται είτε μέσω Vinted είτε μέσω προσωπικού μηνύματος.</p>
+                <p>Μπορείς να προσθέσεις ό,τι σε ενδιαφέρει να υιοθετήσεις στο καλάθι πατώντας το κουμπί Προσθήκη (Add) και στη συνέχεια, πηγαίνοντας στο καλάθι, μπορείς να πατήσεις το κουμπί Dm Instagram ή Dm TikTok για να μου στείλεις απευθείας αυτά που επέλεξες στο Instagram ή στο TikTok μου! Στη συνέχεια ανεβάζω άμεσα το προϊόν στο Vinted για να γίνει η παραγγελία.</p>
             </div>
         </div>
 
@@ -195,17 +195,17 @@
                 </div>
                 <div>
                     <h3 id="customBannerTitle" class="font-black text-slate-900 text-base sm:text-lg">
-                        Want a Custom Creation?
+                        Θέλεις κάτι κατά παραγγελία (Custom Order);
                     </h3>
                     <p id="customBannerDesc" class="text-xs text-slate-500 font-semibold max-w-xl">
-                        Have a specific color, size, or custom idea in mind? Send me a message and let's bring your idea to life!
+                        Έχεις στο μυαλό σου συγκεκριμένο χρώμα, μέγεθος ή δική σου ιδέα; Στείλε μου μήνυμα για να το φτιάξουμε μαζί!
                     </p>
                 </div>
             </div>
             <div class="flex items-center gap-2 shrink-0">
                 <button onclick="window.openCustomOrderModal()" 
                         class="gradient-pink hover:brightness-105 text-white px-5 py-2.5 rounded-full font-black text-xs sm:text-sm flex items-center justify-center shadow-md shadow-pink-200 transition active:scale-95">
-                    <span id="customBannerBtnText">Request Custom Order</span>
+                    <span id="customBannerBtnText">Ζήτα Custom Δημιουργία</span>
                 </button>
             </div>
         </div>
@@ -264,16 +264,16 @@
                     <button type="button" id="inStockOnlyBtn" onclick="window.toggleInStockOnly()" 
                             class="px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-pink-200/80 flex items-center gap-1.5">
                         <span id="inStockOnlyDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
-                        <span id="inStockOnlyLabel">In Stock Only</span>
+                        <span id="inStockOnlyLabel">Μόνο Διαθέσιμα</span>
                     </button>
 
                     <div class="relative">
                         <select id="sortOrderSelect" onchange="window.handleSortChange(this.value)" 
                                 class="appearance-none bg-white border border-pink-200/80 text-slate-700 text-xs font-extrabold rounded-full pl-3.5 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300 cursor-pointer">
-                            <option value="featured" id="optSortFeatured">Sort: Featured</option>
-                            <option value="newest" id="optSortNewest">Sort: Newest</option>
-                            <option value="price_asc" id="optSortPriceAsc">Price: Low to High</option>
-                            <option value="price_desc" id="optSortPriceDesc">Price: High to Low</option>
+                            <option value="featured" id="optSortFeatured">Ταξινόμηση: Προτεινόμενα</option>
+                            <option value="newest" id="optSortNewest">Ταξινόμηση: Νεότερα</option>
+                            <option value="price_asc" id="optSortPriceAsc">Τιμή: Χαμηλή προς Υψηλή</option>
+                            <option value="price_desc" id="optSortPriceDesc">Τιμή: Υψηλή προς Χαμηλή</option>
                         </select>
                         <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-pink-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
                     </div>
@@ -281,9 +281,9 @@
             </div>
 
             <div class="flex items-center justify-between text-xs font-bold text-slate-500 pt-2 px-1">
-                <span><span id="foundLabel">Found:</span> <strong id="productsCount" class="text-pink-600">0</strong> <span id="prodCountLabel">products</span></span>
+                <span><span id="foundLabel">Βρέθηκαν:</span> <strong id="productsCount" class="text-pink-600">0</strong> <span id="prodCountLabel">προϊόντα</span></span>
                 <button onclick="window.resetAllFilters()" id="resetFiltersBtn" class="text-pink-500 hover:text-pink-700 underline cursor-pointer">
-                    Clear filters
+                    Καθαρισμός φίλτρων
                 </button>
             </div>
         </div>
@@ -296,10 +296,10 @@
             <div class="w-16 h-16 bg-pink-100/70 text-pink-500 rounded-full flex items-center justify-center mx-auto mb-3">
                 <i data-lucide="heart-crack" class="w-7 h-7"></i>
             </div>
-            <h3 class="text-base font-extrabold text-slate-800 mb-1" id="noResultsTitle">No products found in this category</h3>
-            <p class="text-xs text-slate-500 mb-4 font-medium" id="noResultsSub">Try a different category filter or clear your search query.</p>
+            <h3 class="text-base font-extrabold text-slate-800 mb-1" id="noResultsTitle">Δεν βρέθηκαν προϊόντα</h3>
+            <p class="text-xs text-slate-500 mb-4 font-medium" id="noResultsSub">Δοκίμασε διαφορετικό φίλτρο ή καθάρισε την αναζήτησή σου.</p>
             <button onclick="window.resetAllFilters()" id="noResultsBtn" class="text-xs font-extrabold text-white gradient-pink px-4 py-2 rounded-full shadow-md shadow-pink-200">
-                View All
+                Προβολή Όλων
             </button>
         </div>
     </main>
@@ -312,7 +312,7 @@
                 <span id="footerBrandName">Pink Croissant</span>
             </div>
             <p id="footerDescText" class="text-xs text-slate-600 max-w-md mx-auto font-medium">
-                Orders are processed through Instagram Direct Messaging, TikTok DM, or Vinted. Add items to cart, and send us your request to complete your order!
+                Οι παραγγελίες ολοκληρώνονται μέσω Instagram DM, TikTok DM ή Vinted. Πρόσθεσε δημιουργίες στο καλάθι και στείλε μας το αίτημά σου!
             </p>
             <div class="pt-4 text-xs text-slate-500 border-t border-rose-200 max-w-xs mx-auto flex items-center justify-between font-bold">
                 <span>&copy; <span id="currentYear">2026</span> Pink Croissant.</span>
@@ -335,27 +335,27 @@
                     🧶
                 </div>
                 <div>
-                    <h3 id="customModalTitle" class="text-lg font-black text-slate-900">Custom Order Request</h3>
-                    <p id="customModalSub" class="text-xs text-slate-500 font-medium">Describe your idea and send it directly via DM!</p>
+                    <h3 id="customModalTitle" class="text-lg font-black text-slate-900">Αίτημα Custom Παραγγελίας</h3>
+                    <p id="customModalSub" class="text-xs text-slate-500 font-medium">Περίγραψε την ιδέα σου και στείλε τη απευθείας με DM!</p>
                 </div>
             </div>
 
             <div class="space-y-3 text-xs">
                 <div>
-                    <label id="customIdeaLabel" class="block font-black text-slate-700 mb-1">What would you like me to make? *</label>
-                    <textarea id="customIdeaInput" rows="3" placeholder="e.g. A crochet bunny keychain in pastel lilac and cream..."
+                    <label id="customIdeaLabel" class="block font-black text-slate-700 mb-1">Τι θα ήθελες να φτιάξω για εσένα; *</label>
+                    <textarea id="customIdeaInput" rows="3" placeholder="π.χ. Ένα πλεκτό μπρελόκ λαγουδάκι σε παστέλ λιλά και εκρού..."
                               class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300"></textarea>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2">
                     <div>
-                        <label id="customColorsLabel" class="block font-black text-slate-700 mb-1">Preferred Colors</label>
-                        <input type="text" id="customColorsInput" placeholder="e.g. Baby Pink, White"
+                        <label id="customColorsLabel" class="block font-black text-slate-700 mb-1">Επιθυμητά Χρώματα</label>
+                        <input type="text" id="customColorsInput" placeholder="π.χ. Ροζ, Λευκό"
                                class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
                     <div>
-                        <label id="customNameLabel" class="block font-black text-slate-700 mb-1">Your Name</label>
-                        <input type="text" id="customNameInput" placeholder="Optional"
+                        <label id="customNameLabel" class="block font-black text-slate-700 mb-1">Το Όνομά σου</label>
+                        <input type="text" id="customNameInput" placeholder="Προαιρετικό"
                                class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
                     </div>
                 </div>
@@ -376,7 +376,7 @@
                     <button type="button" onclick="window.copyCustomOrderMessage()" 
                             class="w-full bg-white hover:bg-pink-50 text-slate-700 border border-pink-200 py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition">
                         <i data-lucide="copy" class="w-3.5 h-3.5 text-pink-500"></i>
-                        <span id="customCopyBtnText">Copy Custom Request</span>
+                        <span id="customCopyBtnText">Αντιγραφή Custom Αιτήματος</span>
                     </button>
                 </div>
             </div>
@@ -715,7 +715,7 @@
                 <button onclick="window.shareActiveProduct()" title="Copy Product Link" 
                         class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-colors">
                     <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
-                    <span id="modalShareBtnText">Share</span>
+                    <span id="modalShareBtnText">Κοινοποίηση</span>
                 </button>
                 <button onclick="window.closeProductModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition-colors">
                     <i data-lucide="x" class="w-5 h-5"></i>
@@ -730,7 +730,7 @@
                         <span id="modalBadge" class="hidden absolute top-3 left-3 bg-white/95 backdrop-blur-md text-pink-600 text-xs font-black px-3 py-1 rounded-full shadow-xs border border-pink-100"></span>
                         <span class="absolute bottom-3 right-3 bg-slate-900/75 text-white text-[10px] font-bold px-2.5 py-1 rounded-full flex items-center gap-1 opacity-85 group-hover:opacity-100 transition">
                             <i data-lucide="zoom-in" class="w-3 h-3"></i>
-                            <span id="modalZoomHint">Zoom</span>
+                            <span id="modalZoomHint">Μεγέθυνση</span>
                         </span>
                     </div>
                     <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
@@ -753,14 +753,14 @@
 
                     <!-- Color / Variant Selector -->
                     <div id="modalColorsSection" class="hidden space-y-1.5 pt-1">
-                        <span class="text-xs font-black text-slate-700 block" id="modalChooseColorLabel">Choose Color:</span>
+                        <span class="text-xs font-black text-slate-700 block" id="modalChooseColorLabel">Επίλεξε Χρώμα:</span>
                         <div id="modalColorsContainer" class="flex flex-wrap gap-1.5"></div>
                     </div>
 
                     <!-- Description -->
                     <div class="border-t border-b border-pink-100 py-3.5 space-y-2">
                         <h4 class="text-xs font-black text-slate-700 uppercase tracking-wider flex items-center gap-1.5" id="modalDescHeader">
-                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pink-400"></i> <span id="modalDescHeaderText">Description & Details</span>
+                            <i data-lucide="sparkles" class="w-3.5 h-3.5 text-pink-400"></i> <span id="modalDescHeaderText">Περιγραφή & Λεπτομέρειες</span>
                         </h4>
                         <p id="modalDesc" class="text-xs text-slate-600 leading-relaxed font-medium"></p>
                         
@@ -771,15 +771,15 @@
                         </div>
 
                         <ul class="space-y-1 text-xs text-slate-500 font-semibold pt-1">
-                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat1">100% handmade creations</span></li>
-                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat2">Hypoallergenic quality materials</span></li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat1">100% χειροποίητες δημιουργίες</span></li>
+                            <li class="flex items-center gap-1.5"><i data-lucide="check-circle" class="w-3.5 h-3.5 text-pink-500"></i> <span id="modalFeat2">Υποαλλεργικά ποιοτικά υλικά</span></li>
                         </ul>
                     </div>
 
                     <!-- Quantity Selector & Action Button -->
                     <div class="space-y-3 pt-1">
                         <div class="flex items-center justify-between" id="modalQuantityRow">
-                            <span class="text-xs font-black text-slate-700" id="modalQtyLabel">Quantity:</span>
+                            <span class="text-xs font-black text-slate-700" id="modalQtyLabel">Ποσότητα:</span>
                             <div class="flex items-center bg-pink-50/70 border border-pink-200 rounded-xl shadow-xs p-1">
                                 <button onclick="window.changeModalQuantity(-1)" class="w-8 h-8 flex items-center justify-center text-slate-600 hover:text-pink-600 hover:bg-white rounded-lg transition-colors font-black">
                                     <i data-lucide="minus" class="w-4 h-4"></i>
@@ -792,13 +792,13 @@
                         </div>
 
                         <div class="flex items-center justify-between text-xs text-slate-500 font-bold px-1" id="modalTotalRow">
-                            <span id="modalTotalCostLabel">Total Cost:</span>
+                            <span id="modalTotalCostLabel">Συνολικό Κόστος:</span>
                             <span id="modalTotalPrice" class="text-sm font-black text-slate-900">€0.00</span>
                         </div>
 
                         <button id="modalAddToCartBtn" class="w-full gradient-pink hover:brightness-105 text-white py-3 px-5 rounded-2xl font-black text-xs sm:text-sm flex items-center justify-center gap-2 shadow-lg shadow-pink-200 active:scale-[0.98] transition-all">
                             <i data-lucide="shopping-bag" class="w-4 h-4"></i>
-                            <span id="modalAddToCartBtnText">Add to Cart</span>
+                            <span id="modalAddToCartBtnText">Προσθήκη στο Καλάθι</span>
                         </button>
                     </div>
 
@@ -818,20 +818,20 @@
                     <i data-lucide="shopping-bag" class="w-4 h-4"></i>
                 </div>
                 <div class="min-w-0">
-                    <h3 class="font-black text-slate-900 text-lg truncate" id="cartDrawerTitle">My Cart</h3>
-                    <p class="text-xs text-pink-600 font-bold truncate" id="cartSummaryHeader">0 items selected</p>
+                    <h3 class="font-black text-slate-900 text-lg truncate" id="cartDrawerTitle">Το Καλάθι μου</h3>
+                    <p class="text-xs text-pink-600 font-bold truncate" id="cartSummaryHeader">0 προϊόντα επιλέχθηκαν</p>
                 </div>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-                <!-- Cart Language Toggle -->
+                <!-- Cart Language Toggle (1st: Ελληνικά, 2nd: English) -->
                 <div class="inline-flex items-center bg-white border border-pink-200 rounded-full p-0.5 shadow-2xs">
-                    <button type="button" id="cartLangEn" onclick="window.setGlobalLang('en')" 
-                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white">
-                        English
-                    </button>
                     <button type="button" id="cartLangEl" onclick="window.setGlobalLang('el')" 
-                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-50">
+                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all gradient-pink text-white">
                         Ελληνικά
+                    </button>
+                    <button type="button" id="cartLangEn" onclick="window.setGlobalLang('en')" 
+                            class="px-2.5 py-1 rounded-full text-[11px] font-extrabold transition-all text-pink-600 hover:bg-pink-50">
+                        English
                     </button>
                 </div>
                 <button onclick="window.toggleCartDrawer(false)" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-100 rounded-full transition-colors">
@@ -846,34 +846,34 @@
             <div class="bg-white p-3.5 rounded-2xl border border-pink-200/80 shadow-xs space-y-2.5">
                 <div class="flex items-center justify-between text-xs font-black text-slate-700">
                     <span class="flex items-center gap-1.5 text-pink-600">
-                        <i data-lucide="user" class="w-3.5 h-3.5"></i> <span id="cartDmInfoLabel">DM Information (Optional)</span>
+                        <i data-lucide="user" class="w-3.5 h-3.5"></i> <span id="cartDmInfoLabel">Στοιχεία για DM (Προαιρετικά)</span>
                     </span>
                 </div>
                 <div class="space-y-2 text-xs">
-                    <input type="text" id="custName" placeholder="Full Name" 
+                    <input type="text" id="custName" placeholder="Ονοματεπώνυμο" 
                            class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-pink-400 focus:outline-none">
                     <div class="grid grid-cols-2 gap-2">
-                        <input type="tel" id="custPhone" placeholder="Phone Number" 
+                        <input type="tel" id="custPhone" placeholder="Τηλέφωνο" 
                                class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-pink-400 focus:outline-none">
-                        <input type="text" id="custCity" placeholder="City" 
+                        <input type="text" id="custCity" placeholder="Πόλη" 
                                class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-pink-400 focus:outline-none">
                     </div>
-                    <input type="text" id="custNotes" placeholder="Notes (e.g. favorite color, size, gift wrap)" 
+                    <input type="text" id="custNotes" placeholder="Σημειώσεις (π.χ. αγαπημένο χρώμα, μέγεθος, συσκευασία δώρου)" 
                            class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3 py-2 text-slate-800 placeholder-slate-400 focus:ring-1 focus:ring-pink-400 focus:outline-none">
                 </div>
             </div>
 
             <div class="space-y-1.5 pt-1">
                 <div class="flex justify-between text-xs font-bold text-slate-500">
-                    <span id="cartSubtotalLabel">Subtotal</span>
+                    <span id="cartSubtotalLabel">Μερικό Σύνολο</span>
                     <span id="subtotalPrice" class="text-slate-800 font-extrabold">€0.00</span>
                 </div>
                 <div class="flex justify-between text-xs font-bold text-slate-500">
-                    <span id="cartShippingLabel">Shipping</span>
-                    <span id="cartShippingVal" class="text-pink-600">Arranged via DM</span>
+                    <span id="cartShippingLabel">Αποστολή</span>
+                    <span id="cartShippingVal" class="text-pink-600">Κατόπιν συνεννόησης σε DM</span>
                 </div>
                 <div class="flex justify-between text-base font-black text-slate-900 pt-2 border-t border-pink-100">
-                    <span id="cartTotalLabel">Total Order</span>
+                    <span id="cartTotalLabel">Σύνολο Παραγγελίας</span>
                     <span id="totalPrice" class="text-xl text-pink-600">€0.00</span>
                 </div>
             </div>
@@ -894,7 +894,7 @@
                 <button onclick="window.copyOrderMessage()" 
                         class="w-full bg-white hover:bg-pink-50 text-slate-700 border border-pink-200 py-2.5 px-4 rounded-xl font-bold text-xs flex items-center justify-center gap-2 transition-colors">
                     <i data-lucide="copy" class="w-3.5 h-3.5 text-pink-500"></i>
-                    <span id="cartCopyBtnText">Copy Order Message</span>
+                    <span id="cartCopyBtnText">Αντιγραφή Μηνύματος Παραγγελίας</span>
                 </button>
             </div>
         </div>
@@ -937,7 +937,7 @@
         const WISHLIST_STORAGE_KEY = 'pink_croissant_wishlist_v1';
         const LANG_STORAGE_KEY = 'pink_croissant_lang_v1';
 
-        let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'en';
+        let currentLang = localStorage.getItem(LANG_STORAGE_KEY) || 'el';
         let wishlist = [];
         let wishlistOnly = false;
         let adoptedOnly = false;
@@ -981,9 +981,10 @@
             }
         }
 
-        // Global Language Toggle (EN / EL across entire page)
+        // Global Language Toggle (EL / EN across entire page)
         window.setGlobalLang = function(lang) {
             currentLang = lang;
+            document.documentElement.lang = lang;
             try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch (e) {}
 
             const isEl = lang === 'el';
