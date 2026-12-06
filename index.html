@@ -71,7 +71,7 @@
 <body class="bg-[#fff9fb] text-slate-800 antialiased min-h-screen flex flex-col selection:bg-pink-200 selection:text-pink-800">
 
     <!-- Top Announcement Bar -->
-    <div class="bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 text-white text-xs py-2 px-4 text-center font-bold flex items-center justify-center gap-2 shadow-sm">
+    <div id="topAnnouncementBar" class="bg-gradient-to-r from-pink-400 via-rose-400 to-pink-500 text-white text-xs py-2 px-4 text-center font-bold flex items-center justify-center gap-2 shadow-sm">
         <span id="announcementText">🥐 Welcome to my handmade creations List 🥐</span>
     </div>
 
@@ -175,27 +175,32 @@
                 </div>
                 <div>
                     <h3 class="font-black text-slate-900 text-base">Owner Mode Active</h3>
-                    <p class="text-xs text-slate-600 font-medium">You can add products, manage categories, edit the offer banner, or edit/delete any item directly on the page.</p>
+                    <p class="text-xs text-slate-600 font-medium">Manage products, categories, top announcement, offer banner, or pin/duplicate items directly on the page.</p>
                 </div>
             </div>
-            <div class="flex items-center flex-wrap gap-2.5">
+            <div class="flex items-center flex-wrap gap-2">
                 <button onclick="window.openProductAdminModal()" 
-                        class="px-4 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                        class="px-3.5 py-2.5 bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
                     <i data-lucide="plus-circle" class="w-4 h-4"></i>
                     <span>Add New Product</span>
                 </button>
                 <button onclick="window.openCategoriesAdminModal()" 
-                        class="px-4 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                        class="px-3.5 py-2.5 bg-indigo-500 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
                     <i data-lucide="tags" class="w-4 h-4"></i>
                     <span>Manage Categories</span>
                 </button>
+                <button onclick="window.openAnnouncementAdminModal()" 
+                        class="px-3.5 py-2.5 bg-amber-500 hover:bg-amber-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                    <i data-lucide="bell" class="w-4 h-4"></i>
+                    <span>Top Message</span>
+                </button>
                 <button onclick="window.openOfferAdminModal()" 
-                        class="px-4 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
+                        class="px-3.5 py-2.5 bg-pink-500 hover:bg-pink-600 text-white font-extrabold text-xs rounded-2xl shadow-sm flex items-center gap-1.5 transition active:scale-95">
                     <i data-lucide="megaphone" class="w-4 h-4"></i>
                     <span>Offer Banner</span>
                 </button>
                 <button onclick="window.openPasswordModal()" 
-                        class="px-4 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs rounded-2xl shadow-sm transition active:scale-95">
+                        class="px-3.5 py-2.5 bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs rounded-2xl shadow-sm transition active:scale-95">
                     Exit Owner Mode
                 </button>
             </div>
@@ -203,7 +208,29 @@
         
         <!-- Filter & Categories Area -->
         <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-2" id="mainCategoriesBar"></div>
+            <div class="flex flex-wrap items-center justify-between gap-3">
+                <div class="flex flex-wrap items-center gap-2" id="mainCategoriesBar"></div>
+
+                <!-- Availability & Sorting Controls -->
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" id="inStockOnlyBtn" onclick="window.toggleInStockOnly()" 
+                            class="px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-pink-200/80 flex items-center gap-1.5">
+                        <span id="inStockOnlyDot" class="w-2 h-2 rounded-full bg-slate-300"></span>
+                        <span id="inStockOnlyLabel">In Stock Only</span>
+                    </button>
+
+                    <div class="relative">
+                        <select id="sortOrderSelect" onchange="window.handleSortChange(this.value)" 
+                                class="appearance-none bg-white border border-pink-200/80 text-slate-700 text-xs font-extrabold rounded-full pl-3.5 pr-8 py-2 focus:outline-none focus:ring-2 focus:ring-pink-300 cursor-pointer">
+                            <option value="featured">Sort: Featured</option>
+                            <option value="newest">Sort: Newest</option>
+                            <option value="price_asc">Price: Low to High</option>
+                            <option value="price_desc">Price: High to Low</option>
+                        </select>
+                        <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-pink-400 absolute right-3 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                    </div>
+                </div>
+            </div>
 
             <div class="flex items-center justify-between text-xs font-bold text-slate-500 pt-2 px-1">
                 <span><span id="foundLabel">Found:</span> <strong id="productsCount" class="text-pink-600">0</strong> <span id="prodCountLabel">products</span></span>
@@ -274,6 +301,45 @@
                     </button>
                 </form>
             </div>
+        </div>
+    </div>
+
+    <!-- OWNER: TOP ANNOUNCEMENT BAR MODAL -->
+    <div id="announcementAdminModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-pink-200 relative">
+            <button onclick="window.closeAnnouncementAdminModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition">
+                <i data-lucide="x" class="w-5 h-5"></i>
+            </button>
+
+            <div class="flex items-center gap-2.5 mb-5 pb-3 border-b border-pink-100">
+                <div class="w-10 h-10 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center font-black">
+                    <i data-lucide="bell" class="w-5 h-5"></i>
+                </div>
+                <div>
+                    <h3 class="text-lg font-black text-slate-900">Top Announcement Bar</h3>
+                    <p class="text-xs text-slate-500 font-medium">Edit the welcome / info message at the very top of your site.</p>
+                </div>
+            </div>
+
+            <form onsubmit="window.saveAnnouncementAdmin(event)" class="space-y-4 text-xs">
+                <div>
+                    <label class="block font-black text-slate-700 mb-1.5">Top Bar Message</label>
+                    <input type="text" id="adminAnnouncementInput" placeholder="e.g. 🥐 Welcome to my handmade creations List 🥐"
+                           class="w-full bg-pink-50/40 border border-pink-200 rounded-xl px-3.5 py-2.5 text-slate-800 font-semibold focus:outline-none focus:ring-2 focus:ring-pink-300">
+                    <p class="text-[10px] text-slate-400 mt-1">Click "Reset Default" to restore the original welcome message.</p>
+                </div>
+
+                <div class="flex items-center gap-2 pt-2">
+                    <button type="button" onclick="window.resetAnnouncementAdmin()" 
+                            class="px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-extrabold transition">
+                        Reset Default
+                    </button>
+                    <button type="submit" 
+                            class="flex-1 gradient-pink hover:brightness-105 text-white py-3 px-4 rounded-xl text-xs font-black shadow-md shadow-pink-200 transition">
+                        Save Message
+                    </button>
+                </div>
+            </form>
         </div>
     </div>
 
@@ -422,6 +488,13 @@
                     </div>
                 </div>
 
+                <div class="flex items-center gap-2 bg-pink-50/50 p-3 rounded-xl border border-pink-100">
+                    <input type="checkbox" id="adminProdFeatured" class="w-4 h-4 accent-pink-500 rounded cursor-pointer">
+                    <label for="adminProdFeatured" class="font-extrabold text-slate-700 cursor-pointer flex items-center gap-1">
+                        <span>📌 Pin to top of shop (Featured)</span>
+                    </label>
+                </div>
+
                 <div>
                     <label class="block font-black text-slate-700 mb-1">Image URLs (one per line) *</label>
                     <textarea id="adminProdImages" rows="3" required placeholder="https://image1.jpg&#10;https://image2.jpg"
@@ -453,9 +526,16 @@
     <div id="productModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs opacity-0 pointer-events-none transition-opacity duration-300">
         <div id="productModalCard" class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto p-6 sm:p-8 shadow-2xl border border-pink-100 transform scale-95 transition-all duration-300 relative">
             
-            <button onclick="window.closeProductModal()" class="absolute top-4 right-4 p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition-colors z-10">
-                <i data-lucide="x" class="w-5 h-5"></i>
-            </button>
+            <div class="absolute top-4 right-4 flex items-center gap-1.5 z-10">
+                <button onclick="window.shareActiveProduct()" title="Copy Product Link" 
+                        class="flex items-center gap-1.5 px-3 py-1.5 text-xs font-extrabold text-pink-600 bg-pink-50 hover:bg-pink-100 border border-pink-200 rounded-full transition-colors">
+                    <i data-lucide="share-2" class="w-3.5 h-3.5"></i>
+                    <span id="modalShareBtnText">Share</span>
+                </button>
+                <button onclick="window.closeProductModal()" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-pink-50 rounded-full transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
 
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-start">
                 <!-- Left: Image Gallery & Thumbnails -->
@@ -470,7 +550,7 @@
                 <!-- Right: Product Info, Details & Quantity -->
                 <div class="flex flex-col justify-between space-y-4">
                     <div>
-                        <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <div class="flex flex-wrap items-center gap-2 mb-1.5 pr-16">
                             <span id="modalCategoryBadge" class="text-[11px] font-black text-pink-600 uppercase tracking-wider bg-pink-50 px-2.5 py-0.5 rounded-md border border-pink-100"></span>
                             <span id="modalSizeBadge" class="text-[11px] font-bold text-slate-500 bg-slate-100 px-2.5 py-0.5 rounded-md hidden"></span>
                             <span id="modalAvailabilityBadge" class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-md border flex items-center gap-1"></span>
@@ -725,7 +805,10 @@
         const productsCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "products");
         const categoriesCollectionRef = collection(db, "artifacts", "Pink_Croissant", "public", "data", "categories");
         const offerDocRef = doc(db, "artifacts", "Pink_Croissant", "public", "data", "settings", "offerBanner");
+        const announcementDocRef = doc(db, "artifacts", "Pink_Croissant", "public", "data", "settings", "topAnnouncement");
 
+        const DEFAULT_ANNOUNCEMENT = '🥐 Welcome to my handmade creations List 🥐';
+        let currentAnnouncementText = DEFAULT_ANNOUNCEMENT;
         let currentOfferText = '';
 
         const OWNER_PIN = "7447";
@@ -735,10 +818,13 @@
 
         let currentMainCategory = 'all';
         let searchQuery = '';
+        let inStockOnly = false;
+        let currentSortOrder = 'featured';
         let cart = [];
 
         let activeProduct = null;
         let activeProductQty = 1;
+        let initialItemHandled = false;
 
         let products = [];
         let mainCategories = [
@@ -780,11 +866,77 @@
         function initApp() {
             updateIgHandleDisplays();
             renderCart();
+            setupFirebaseAnnouncementListener();
             setupFirebaseOfferListener();
             setupFirebaseCategoriesListener();
             setupFirebaseProductsListener();
             if (window.lucide) lucide.createIcons();
         }
+
+        // ================= TOP ANNOUNCEMENT BAR (FIRESTORE + OWNER) =================
+        function setupFirebaseAnnouncementListener() {
+            onSnapshot(announcementDocRef, (docSnap) => {
+                if (docSnap.exists() && docSnap.data().text !== undefined) {
+                    currentAnnouncementText = docSnap.data().text.trim() || DEFAULT_ANNOUNCEMENT;
+                } else {
+                    currentAnnouncementText = DEFAULT_ANNOUNCEMENT;
+                }
+                const el = document.getElementById('announcementText');
+                if (el) el.innerText = currentAnnouncementText;
+            }, (error) => {
+                console.error("Firestore announcement listen error:", error);
+            });
+        }
+
+        window.openAnnouncementAdminModal = function() {
+            const modal = document.getElementById('announcementAdminModal');
+            const input = document.getElementById('adminAnnouncementInput');
+            if (input) input.value = currentAnnouncementText;
+            if (modal) {
+                modal.classList.remove('hidden');
+                if (window.lucide) lucide.createIcons();
+                setTimeout(() => input && input.focus(), 100);
+            }
+        };
+
+        window.closeAnnouncementAdminModal = function() {
+            const modal = document.getElementById('announcementAdminModal');
+            if (modal) modal.classList.add('hidden');
+        };
+
+        window.saveAnnouncementAdmin = async function(e) {
+            e.preventDefault();
+            const input = document.getElementById('adminAnnouncementInput');
+            const text = (input && input.value.trim()) ? input.value.trim() : DEFAULT_ANNOUNCEMENT;
+
+            try {
+                await setDoc(announcementDocRef, {
+                    text: text,
+                    updatedAt: new Date().toISOString()
+                });
+                showToast('Top message updated! ✨');
+                window.closeAnnouncementAdminModal();
+            } catch (err) {
+                console.error("Error saving announcement:", err);
+                showToast("Failed to save message: " + err.message);
+            }
+        };
+
+        window.resetAnnouncementAdmin = async function() {
+            try {
+                await setDoc(announcementDocRef, {
+                    text: DEFAULT_ANNOUNCEMENT,
+                    updatedAt: new Date().toISOString()
+                });
+                const input = document.getElementById('adminAnnouncementInput');
+                if (input) input.value = DEFAULT_ANNOUNCEMENT;
+                showToast('Restored default top message.');
+                window.closeAnnouncementAdminModal();
+            } catch (err) {
+                console.error("Error resetting announcement:", err);
+                showToast("Failed to reset message: " + err.message);
+            }
+        };
 
         // ================= OFFER BANNER (FIRESTORE + OWNER) =================
         function setupFirebaseOfferListener() {
@@ -909,6 +1061,19 @@
 
                 products = loadedProducts;
                 renderProducts();
+
+                // Open shared item modal automatically if ?item=... is in URL
+                if (!initialItemHandled && products.length > 0) {
+                    initialItemHandled = true;
+                    const params = new URLSearchParams(window.location.search);
+                    const sharedItemId = params.get('item');
+                    if (sharedItemId) {
+                        const found = products.find(p => String(p.id) === String(sharedItemId));
+                        if (found) {
+                            window.openProductModal(found.id);
+                        }
+                    }
+                }
             }, (error) => {
                 console.error("Firestore products listen error:", error);
                 showToast("Error loading products from cloud");
@@ -932,13 +1097,48 @@
             renderProducts();
         };
 
+        window.toggleInStockOnly = function() {
+            inStockOnly = !inStockOnly;
+            const btn = document.getElementById('inStockOnlyBtn');
+            const dot = document.getElementById('inStockOnlyDot');
+            if (btn && dot) {
+                if (inStockOnly) {
+                    btn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-emerald-500 text-white shadow-sm flex items-center gap-1.5';
+                    dot.className = 'w-2 h-2 rounded-full bg-white';
+                } else {
+                    btn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-pink-200/80 flex items-center gap-1.5';
+                    dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+                }
+            }
+            renderProducts();
+        };
+
+        window.handleSortChange = function(val) {
+            currentSortOrder = val;
+            renderProducts();
+        };
+
         window.resetAllFilters = function() {
             currentMainCategory = 'all';
             searchQuery = '';
+            inStockOnly = false;
+            currentSortOrder = 'featured';
+
             const dInput = document.getElementById('searchInputDesktop');
             const mInput = document.getElementById('searchInputMobile');
             if (dInput) dInput.value = '';
             if (mInput) mInput.value = '';
+
+            const btn = document.getElementById('inStockOnlyBtn');
+            const dot = document.getElementById('inStockOnlyDot');
+            if (btn && dot) {
+                btn.className = 'px-3.5 py-2 rounded-full text-xs font-extrabold transition-all bg-white text-slate-700 hover:bg-emerald-50 border border-pink-200/80 flex items-center gap-1.5';
+                dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+            }
+
+            const sortSelect = document.getElementById('sortOrderSelect');
+            if (sortSelect) sortSelect.value = 'featured';
+
             renderCategoryFilters();
             renderProducts();
         };
@@ -1067,8 +1267,14 @@
             const noResults = document.getElementById('noResultsState');
             if (!grid) return;
 
-            const filtered = products.filter(p => {
+            let filtered = products.filter(p => {
                 if (currentMainCategory !== 'all' && p.mainCategory !== currentMainCategory) return false;
+
+                if (inStockOnly) {
+                    const status = p.availabilityStatus || 'in_stock';
+                    const isAvailable = status === 'in_stock' && (p.stock === undefined || p.stock > 0);
+                    if (!isAvailable) return false;
+                }
 
                 if (searchQuery) {
                     const matchName = (p.name || '').toLowerCase().includes(searchQuery);
@@ -1077,6 +1283,28 @@
                 }
 
                 return true;
+            });
+
+            // Sorting logic
+            filtered.sort((a, b) => {
+                if (currentSortOrder === 'price_asc') {
+                    return Number(a.price) - Number(b.price);
+                }
+                if (currentSortOrder === 'price_desc') {
+                    return Number(b.price) - Number(a.price);
+                }
+                if (currentSortOrder === 'newest') {
+                    const timeA = a.createdAt || a.updatedAt || '';
+                    const timeB = b.createdAt || b.updatedAt || '';
+                    return timeB.localeCompare(timeA);
+                }
+                // Default 'featured': pinned items first, then newest
+                const featA = a.featured ? 1 : 0;
+                const featB = b.featured ? 1 : 0;
+                if (featB !== featA) return featB - featA;
+                const timeA = a.createdAt || a.updatedAt || '';
+                const timeB = b.createdAt || b.updatedAt || '';
+                return timeB.localeCompare(timeA);
             });
 
             const countElem = document.getElementById('productsCount');
@@ -1093,10 +1321,16 @@
                 const avail = getAvailabilityBadgeData(prod);
 
                 return `
-                <div class="group bg-white rounded-3xl border border-pink-100 overflow-hidden shadow-xs hover:shadow-xl hover:border-pink-300 transition-all duration-300 flex flex-col justify-between cursor-pointer relative" onclick="window.openProductModal('${prod.id}')">
+                <div class="group bg-white rounded-3xl border ${prod.featured ? 'border-pink-300 ring-2 ring-pink-100' : 'border-pink-100'} overflow-hidden shadow-xs hover:shadow-xl hover:border-pink-300 transition-all duration-300 flex flex-col justify-between cursor-pointer relative" onclick="window.openProductModal('${prod.id}')">
                     
                     ${isAdminLoggedIn ? `
-                        <div class="absolute top-2.5 left-2.5 z-20 flex items-center gap-1.5 bg-slate-900/80 backdrop-blur-md p-1.5 rounded-2xl shadow-md" onclick="event.stopPropagation()">
+                        <div class="absolute top-2.5 left-2.5 z-20 flex items-center gap-1 bg-slate-900/85 backdrop-blur-md p-1.5 rounded-2xl shadow-md" onclick="event.stopPropagation()">
+                            <button onclick="window.toggleFeaturedProduct('${prod.id}')" title="${prod.featured ? 'Unpin from top' : 'Pin to top (Featured)'}" class="w-7 h-7 rounded-xl ${prod.featured ? 'bg-pink-500 text-white' : 'bg-slate-700 hover:bg-slate-600 text-slate-200'} flex items-center justify-center transition active:scale-95">
+                                <i data-lucide="pin" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button onclick="window.duplicateProductAdmin('${prod.id}')" title="Duplicate Product" class="w-7 h-7 rounded-xl bg-sky-400 hover:bg-sky-300 text-slate-900 flex items-center justify-center transition active:scale-95">
+                                <i data-lucide="copy-plus" class="w-3.5 h-3.5"></i>
+                            </button>
                             <button onclick="window.openProductAdminModal('${prod.id}')" title="Edit Product" class="w-7 h-7 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-900 flex items-center justify-center transition active:scale-95">
                                 <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
                             </button>
@@ -1113,10 +1347,19 @@
                                  loading="lazy"
                                  onerror="this.src='https://placehold.co/600x400/feeef4/e84880?text=Pink+Croissant'">
                             
-                            ${prod.badge ? `
-                                <span class="absolute top-3 ${isAdminLoggedIn ? 'left-24' : 'left-3'} bg-white/95 backdrop-blur-md text-pink-600 text-xs font-black px-3 py-1 rounded-full shadow-xs border border-pink-100">
-                                    ${prod.badge}
-                                </span>
+                            ${!isAdminLoggedIn && (prod.badge || prod.featured) ? `
+                                <div class="absolute top-3 left-3 flex flex-col gap-1 items-start">
+                                    ${prod.featured ? `
+                                        <span class="bg-pink-600 text-white text-[10px] font-black px-2.5 py-0.5 rounded-full shadow-xs flex items-center gap-1">
+                                            📌 Featured
+                                        </span>
+                                    ` : ''}
+                                    ${prod.badge ? `
+                                        <span class="bg-white/95 backdrop-blur-md text-pink-600 text-xs font-black px-3 py-1 rounded-full shadow-xs border border-pink-100">
+                                            ${prod.badge}
+                                        </span>
+                                    ` : ''}
+                                </div>
                             ` : ''}
 
                             ${prod.sizeLabel ? `
@@ -1174,7 +1417,35 @@
             if (window.lucide) lucide.createIcons();
         }
 
-        // ================= PRODUCT DETAILS MODAL =================
+        // ================= PRODUCT DETAILS MODAL & SHARE LINK =================
+        window.shareActiveProduct = function() {
+            if (!activeProduct) return;
+            const shareUrl = new URL(window.location.href);
+            shareUrl.searchParams.set('item', activeProduct.id);
+            const urlStr = shareUrl.toString();
+
+            const tempInput = document.createElement('textarea');
+            tempInput.value = urlStr;
+            tempInput.style.position = 'fixed';
+            tempInput.style.left = '-9999px';
+            document.body.appendChild(tempInput);
+            tempInput.select();
+
+            let success = false;
+            try {
+                success = document.execCommand('copy');
+            } catch (err) {
+                console.error('Copy link failed:', err);
+            }
+            document.body.removeChild(tempInput);
+
+            if (success) {
+                showToast('Product link copied! 🔗✨');
+            } else {
+                showToast('Failed to copy link.');
+            }
+        };
+
         window.openProductModal = function(productId) {
             const product = products.find(p => String(p.id) === String(productId));
             if (!product) return;
@@ -1331,11 +1602,61 @@
                 window.closeProductAdminModal();
                 window.closeCategoriesAdminModal();
                 window.closeOfferAdminModal();
+                window.closeAnnouncementAdminModal();
                 toggleCartDrawer(false);
             }
         });
 
-        // ================= OWNER PRODUCT CRUD =================
+        // ================= OWNER PRODUCT CRUD, PIN & DUPLICATE =================
+        window.toggleFeaturedProduct = async function(prodId) {
+            const prod = products.find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+
+            const newFeaturedState = !prod.featured;
+            try {
+                await setDoc(doc(productsCollectionRef, String(prodId)), {
+                    featured: newFeaturedState,
+                    updatedAt: new Date().toISOString()
+                }, { merge: true });
+                showToast(newFeaturedState ? 'Pinned to top! 📌' : 'Unpinned from top.');
+            } catch (err) {
+                console.error("Error toggling featured:", err);
+                showToast("Failed to update pin status: " + err.message);
+            }
+        };
+
+        window.duplicateProductAdmin = async function(prodId) {
+            const prod = products.find(p => String(p.id) === String(prodId));
+            if (!prod) return;
+
+            const newDocId = 'item_' + Date.now();
+            const nowIso = new Date().toISOString();
+            const duplicatedData = {
+                name: prod.name + ' (Copy)',
+                price: prod.price,
+                stock: prod.stock !== undefined ? prod.stock : 5,
+                mainCategory: prod.mainCategory,
+                sizeLabel: prod.sizeLabel || null,
+                availabilityStatus: prod.availabilityStatus || 'in_stock',
+                badge: prod.badge || null,
+                featured: false,
+                image: prod.image,
+                images: (prod.images && prod.images.length > 0) ? [...prod.images] : [prod.image],
+                desc: prod.desc || '',
+                createdAt: nowIso,
+                updatedAt: nowIso
+            };
+
+            try {
+                await setDoc(doc(productsCollectionRef, newDocId), duplicatedData);
+                showToast('Product duplicated! Opening editor... ✨');
+                window.openProductAdminModal(newDocId);
+            } catch (err) {
+                console.error("Error duplicating product:", err);
+                showToast("Failed to duplicate product: " + err.message);
+            }
+        };
+
         window.openProductAdminModal = function(prodId = null) {
             const modal = document.getElementById('productAdminModal');
             const form = document.getElementById('adminProductForm');
@@ -1357,6 +1678,7 @@
                     document.getElementById('adminProdSizeLabel').value = prod.sizeLabel || '';
                     document.getElementById('adminProdStatus').value = prod.availabilityStatus || 'in_stock';
                     document.getElementById('adminProdBadge').value = prod.badge || '';
+                    document.getElementById('adminProdFeatured').checked = Boolean(prod.featured);
                     
                     const imgArr = (prod.images && prod.images.length > 0) ? prod.images : (prod.image ? [prod.image] : []);
                     document.getElementById('adminProdImages').value = imgArr.join('\n');
@@ -1368,6 +1690,7 @@
                 document.getElementById('adminProdId').value = '';
                 document.getElementById('adminProdStock').value = 5;
                 document.getElementById('adminProdStatus').value = 'in_stock';
+                document.getElementById('adminProdFeatured').checked = false;
             }
 
             modal.classList.remove('hidden');
@@ -1390,13 +1713,17 @@
             const sizeLabel = document.getElementById('adminProdSizeLabel').value.trim() || null;
             const availabilityStatus = document.getElementById('adminProdStatus').value;
             const badge = document.getElementById('adminProdBadge').value.trim() || null;
+            const featured = document.getElementById('adminProdFeatured').checked;
             
             const rawImages = document.getElementById('adminProdImages').value.split('\n').map(u => u.trim()).filter(Boolean);
             const image = rawImages[0] || 'https://placehold.co/600x400/feeef4/e84880?text=Pink+Croissant';
             const images = rawImages.length > 0 ? rawImages : [image];
             const desc = document.getElementById('adminProdDesc').value.trim();
 
+            const nowIso = new Date().toISOString();
             const docId = prodId ? String(prodId) : ('item_' + Date.now());
+            const existingProd = prodId ? products.find(p => String(p.id) === String(prodId)) : null;
+
             const productData = {
                 name,
                 price,
@@ -1405,10 +1732,12 @@
                 sizeLabel,
                 availabilityStatus,
                 badge,
+                featured,
                 image,
                 images,
                 desc,
-                updatedAt: new Date().toISOString()
+                createdAt: (existingProd && existingProd.createdAt) ? existingProd.createdAt : nowIso,
+                updatedAt: nowIso
             };
 
             try {
