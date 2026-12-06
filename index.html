@@ -433,7 +433,7 @@
                 </div>
                 <div>
                     <h3 class="text-lg font-black text-slate-900">Made to Order Message</h3>
-                    <p class="text-xs text-slate-500 font-medium">This note automatically appears at the end of the description of every "Made to Order" product.</p>
+                    <p class="text-xs text-slate-500 font-medium">This note automatically appears inside the product details view of every "Made to Order" product.</p>
                 </div>
             </div>
 
@@ -764,7 +764,7 @@
                         </h4>
                         <p id="modalDesc" class="text-xs text-slate-600 leading-relaxed font-medium"></p>
                         
-                        <!-- Global Made to Order Notice (Auto-shown when status === 'made_to_order') -->
+                        <!-- Global Made to Order Notice (Shown ONLY inside product details modal when status === 'made_to_order') -->
                         <div id="modalMadeToOrderNotice" class="hidden bg-sky-50/90 border border-sky-200 rounded-xl p-2.5 text-xs text-sky-800 font-bold flex items-start gap-2">
                             <i data-lucide="clock" class="w-4 h-4 text-sky-600 shrink-0 mt-0.5"></i>
                             <span id="modalMadeToOrderNoticeText"></span>
@@ -1138,7 +1138,7 @@
                 if (custNotes) custNotes.placeholder = 'Σημειώσεις (π.χ. αγαπημένο χρώμα, μέγεθος, συσκευασία δώρου)';
                 if (subLabel) subLabel.innerText = 'Μερικό Σύνολο';
                 if (shipLabel) shipLabel.innerText = 'Αποστολή';
-                if (shipVal) shipVal.innerText = 'Κατόπιν συνεννόσης σε DM';
+                if (shipVal) shipVal.innerText = 'Κατόπιν συνεννόησης σε DM';
                 if (totLabel) totLabel.innerText = 'Σύνολο Παραγγελίας';
                 if (copyBtnText) copyBtnText.innerText = 'Αντιγραφή Μηνύματος Παραγγελίας';
             } else {
@@ -1276,7 +1276,6 @@
                     currentMtoEn = DEFAULT_MTO_EN;
                     currentMtoEl = DEFAULT_MTO_EL;
                 }
-                renderProducts();
                 const mtoNoticeText = document.getElementById('modalMadeToOrderNoticeText');
                 if (mtoNoticeText && activeProduct && activeProduct.availabilityStatus === 'made_to_order') {
                     mtoNoticeText.innerText = getMadeToOrderNotice();
@@ -2020,7 +2019,6 @@
                 const hasDiscount = prod.originalPrice && Number(prod.originalPrice) > Number(prod.price);
                 const viewsCount = prod.viewsCount || 0;
                 const cartAddsCount = prod.cartAddsCount || 0;
-                const isMto = prod.availabilityStatus === 'made_to_order' && !prod.isAdoptedArchive;
 
                 const priceLabel = isEl ? 'Τιμή' : 'Price';
                 const detailsLabel = isEl ? 'Λεπτομέρειες' : 'Details';
@@ -2111,11 +2109,6 @@
                             <p class="text-xs text-slate-500 font-medium leading-relaxed mb-2 line-clamp-2">
                                 ${prod.desc || ''}
                             </p>
-                            ${isMto ? `
-                                <p class="text-[11px] text-sky-700 bg-sky-50 border border-sky-100 rounded-xl px-2.5 py-1.5 font-bold leading-snug mb-2">
-                                    ${getMadeToOrderNotice()}
-                                </p>
-                            ` : ''}
                             ${prod.colors && prod.colors.length > 0 ? `
                                 <div class="flex flex-wrap gap-1 pt-1">
                                     ${prod.colors.slice(0, 3).map(c => `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-pink-50 text-pink-600 border border-pink-100">${c}</span>`).join('')}
@@ -2259,7 +2252,7 @@
             }
             if (desc) desc.innerText = product.desc || '';
 
-            // Global Made to Order Notice in Modal
+            // Global Made to Order Notice in Modal ONLY
             if (mtoNotice && mtoNoticeText) {
                 if (product.availabilityStatus === 'made_to_order' && !product.isAdoptedArchive) {
                     mtoNoticeText.innerText = getMadeToOrderNotice();
